@@ -3,20 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Parroquia Nuestra Madre Santísima de La Luz — Concordia, Campeche</title>
+  <title>En construcción — Parroquia Nuestra Madre Santísima de la Luz</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #080808;
-      --surface: #111111;
-      --border: #1f1f1f;
-      --text-main: #f5f5f5;
-      --text-muted: #8a8a8a;
-      --accent: #d4af37;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -24,247 +15,174 @@
     }
 
     html, body {
-      background-color: var(--bg);
-      color: var(--text-main);
+      min-height: 100vh;
+      background-color: #0e1116;
+      color: #ffffff;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
       -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
     }
 
-    /* Estructura Editorial Split-Screen */
-    .layout {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      min-height: 100vh;
-    }
-
-    /* Columna Izquierda: Tipografía y Narrativa */
-    .editorial-col {
+    /* Contenedor principal de 800px de ancho */
+    .uc-card {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      min-height: 500px;
+      border-radius: 6px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: clamp(28px, 4vw, 56px);
-      border-right: 1px solid var(--border);
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 56px 36px 44px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      background-color: #1c222b;
     }
 
-    .top-meta {
+    /* Imagen de fondo difuminada con velo oscuro */
+    .uc-bg {
+      position: absolute;
+      inset: -20px;
+      background-image: url('https://res.cloudinary.com/m2wkzk6f/image/upload/v1797316600/499233729_4043517135896617_2676625894680889157_n.webp');
+      background-size: cover;
+      background-position: center;
+      filter: blur(14px) brightness(0.45);
+      transform: scale(1.06);
+      z-index: 1;
+    }
+
+    .uc-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 26, 34, 0.55) 0%, rgba(15, 19, 25, 0.78) 100%);
+      z-index: 2;
+    }
+
+    .uc-content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 540px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-    }
-
-    .status-indicator {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-main);
-    }
-
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background-color: var(--accent);
-    }
-
-    .hero-copy {
-      margin: auto 0;
-      padding: 48px 0;
-      max-width: 560px;
-    }
-
-    .kicker {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
-      letter-spacing: 0.02em;
-      margin-bottom: 18px;
     }
 
     h1 {
-      font-size: clamp(2.2rem, 3.8vw, 3.5rem);
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.035em;
-      color: #ffffff;
-      margin-bottom: 24px;
-    }
-
-    .lead {
-      font-size: clamp(1rem, 1.15vw, 1.125rem);
-      line-height: 1.65;
-      color: #a3a3a3;
-      font-weight: 400;
-    }
-
-    .bottom-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border);
-    }
-
-    .meta-item-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .meta-item-value {
-      font-size: 13.5px;
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
       font-weight: 500;
-      color: var(--text-main);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.12;
+      color: #ffffff;
+      margin-bottom: 18px;
     }
 
-    /* Columna Derecha: Fotografía Arquitectónica */
-    .visual-col {
-      padding: clamp(20px, 3vw, 40px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background-color: #0b0b0b;
+    .subtitle {
+      font-size: clamp(0.85rem, 2vw, 0.98rem);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      line-height: 1.6;
+      color: #e2e8f0;
+      margin-bottom: 28px;
     }
 
-    .image-card {
-      position: relative;
+    /* Barra de progreso */
+    .progress-wrapper {
       width: 100%;
-      height: 100%;
-      max-height: 86vh;
-      border-radius: 20px;
+      max-width: 310px;
+      margin-bottom: 44px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: rgba(255, 255, 255, 0.75);
       overflow: hidden;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
     }
 
-    .image-card img {
-      width: 100%;
+    .progress-fill {
+      width: 75%;
       height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+      background-color: #7ca5d8;
     }
 
-    .image-card:hover img {
-      transform: scale(1.025);
-    }
-
-    .image-caption {
-      position: absolute;
-      bottom: 16px;
-      left: 16px;
-      right: 16px;
-      padding: 14px 18px;
-      border-radius: 12px;
-      background: rgba(10, 10, 10, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .progress-labels {
       display: flex;
       justify-content: space-between;
+      font-size: 11px;
+      font-weight: 500;
+      color: #cbd5e1;
+      margin-top: 6px;
+    }
+
+    /* Único enlace circular de Facebook */
+    .social-link {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      color: #ffffff;
+      display: inline-flex;
       align-items: center;
-      font-size: 12.5px;
-      color: #e5e5e5;
+      justify-content: center;
+      text-decoration: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
     }
 
-    .caption-sub {
-      color: #999999;
-      font-size: 12px;
+    .social-link:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      border-color: #ffffff;
+      transform: translateY(-2px);
     }
 
-    /* Adaptación Móvil */
-    @media (max-width: 960px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
-
-      .editorial-col {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-        padding: 28px 24px 36px;
-      }
-
-      .hero-copy {
-        padding: 40px 0 36px;
-      }
-
-      .visual-col {
-        padding: 24px;
-      }
-
-      .image-card {
-        aspect-ratio: 4 / 3;
-        max-height: none;
-        border-radius: 16px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .bottom-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
-      .image-caption {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 2px;
+    @media (max-width: 520px) {
+      .uc-card {
+        min-height: 440px;
+        padding: 44px 22px 36px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="layout">
-    <!-- Columna Izquierda -->
-    <section class="editorial-col">
-      <header class="top-meta">
-        <span>Diócesis de Campeche</span>
-        <span class="status-indicator">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>Próxima apertura</span>
-        </span>
-      </header>
+  <main class="uc-card">
+    <div class="uc-bg" aria-hidden="true"></div>
+    <div class="uc-overlay" aria-hidden="true"></div>
 
-      <div class="hero-copy">
-        <div class="kicker">Concordia, Campeche</div>
-        <h1>Parroquia Nuestra Madre Santísima de La Luz</h1>
-        <p class="lead">
-          Estamos preparando nuestro nuevo espacio digital. Muy pronto podrás explorar aquí la vida pastoral, los grupos parroquiales y las comisiones al servicio de nuestra comunidad.
-        </p>
-      </div>
+    <div class="uc-content">
+      <h1>En construcción</h1>
+      <p class="subtitle">
+        Estamos terminando el Sitio Web de la Parroquia de Nuestra Madre Santísima de la Luz, Concordia, Campeche
+      </p>
 
-      <footer class="bottom-grid">
-        <div>
-          <div class="meta-item-label">Comunidad</div>
-          <div class="meta-item-value">12 Grupos y Comisiones</div>
+      <div class="progress-wrapper">
+        <div class="progress-track">
+          <div class="progress-fill"></div>
         </div>
-        <div>
-          <div class="meta-item-label">Ubicación</div>
-          <div class="meta-item-value">Concordia, San Francisco de Campeche</div>
-        </div>
-      </footer>
-    </section>
-
-    <!-- Columna Derecha -->
-    <aside class="visual-col">
-      <div class="image-card">
-        <img
-          src="https://res.cloudinary.com/m2wkzk6f/image/upload/v1797316600/499233729_4043517135896617_2676625894680889157_n.webp"
-          alt="Templo de la Parroquia Nuestra Madre Santísima de La Luz en Concordia, Campeche"
-        />
-        <div class="image-caption">
-          <span>Nuestra Madre Santísima de La Luz</span>
-          <span class="caption-sub">Portal parroquial</span>
+        <div class="progress-labels">
+          <span>0%</span>
+          <span>100%</span>
         </div>
       </div>
-    </aside>
-  </div>
+
+      <a
+        class="social-link"
+        href="https://www.facebook.com/madre.santisima.de.la.luz.campeche"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Facebook de la Parroquia Nuestra Madre Santísima de la Luz"
+        title="Visitar página de Facebook">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+        </svg>
+      </a>
+    </div>
+  </main>
 </body>
 </html>
