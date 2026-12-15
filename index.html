@@ -15,59 +15,59 @@
     }
 
     html, body {
+      width: 100%;
+      height: 100%;
       min-height: 100vh;
       background-color: #0e1116;
       color: #ffffff;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      overflow: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Contenedor principal de 800px de ancho */
-    .uc-card {
-      position: relative;
-      width: 100%;
-      max-width: 800px;
-      min-height: 500px;
-      border-radius: 6px;
+    /* Fondo a pantalla completa con la imagen cargada a 800px y estirada */
+    .uc-bg-wrapper {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
       overflow: hidden;
+    }
+
+    .uc-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: blur(5px) brightness(0.62);
+      transform: scale(1.03);
+      display: block;
+    }
+
+    .uc-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(14, 18, 24, 0.35) 0%, rgba(10, 14, 20, 0.65) 100%);
+      z-index: 2;
+    }
+
+    /* Contenido centrado sobre toda la pantalla */
+    .uc-stage {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 56px 36px 44px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      background-color: #1c222b;
-    }
-
-    /* Imagen de fondo difuminada con velo oscuro */
-    .uc-bg {
-      position: absolute;
-      inset: -20px;
-      background-image: url('https://res.cloudinary.com/m2wkzk6f/image/upload/v1797316600/499233729_4043517135896617_2676625894680889157_n.webp');
-      background-size: cover;
-      background-position: center;
-      filter: blur(14px) brightness(0.45);
-      transform: scale(1.06);
-      z-index: 1;
-    }
-
-    .uc-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(20, 26, 34, 0.55) 0%, rgba(15, 19, 25, 0.78) 100%);
-      z-index: 2;
+      padding: 32px 24px;
     }
 
     .uc-content {
-      position: relative;
-      z-index: 3;
       width: 100%;
-      max-width: 540px;
+      max-width: 580px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -75,35 +75,37 @@
 
     h1 {
       font-family: 'Oswald', sans-serif;
-      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      font-size: clamp(2.6rem, 6.5vw, 4.1rem);
       font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       line-height: 1.12;
       color: #ffffff;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
       margin-bottom: 18px;
     }
 
     .subtitle {
-      font-size: clamp(0.85rem, 2vw, 0.98rem);
+      font-size: clamp(0.92rem, 2.1vw, 1.05rem);
       font-weight: 400;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       line-height: 1.6;
-      color: #e2e8f0;
-      margin-bottom: 28px;
+      color: #f1f5f9;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
+      margin-bottom: 32px;
     }
 
     /* Barra de progreso */
     .progress-wrapper {
       width: 100%;
-      max-width: 310px;
-      margin-bottom: 44px;
+      max-width: 320px;
+      margin-bottom: 48px;
     }
 
     .progress-track {
       width: 100%;
       height: 8px;
-      background-color: rgba(255, 255, 255, 0.75);
+      background-color: rgba(255, 255, 255, 0.78);
       overflow: hidden;
     }
 
@@ -117,17 +119,19 @@
       display: flex;
       justify-content: space-between;
       font-size: 11px;
-      font-weight: 500;
-      color: #cbd5e1;
+      font-weight: 600;
+      color: #e2e8f0;
       margin-top: 6px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
     }
 
     /* Único enlace circular de Facebook */
     .social-link {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.7);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      background-color: rgba(0, 0, 0, 0.2);
       color: #ffffff;
       display: inline-flex;
       align-items: center;
@@ -137,24 +141,23 @@
     }
 
     .social-link:hover {
-      background-color: rgba(255, 255, 255, 0.15);
+      background-color: rgba(255, 255, 255, 0.18);
       border-color: #ffffff;
       transform: translateY(-2px);
-    }
-
-    @media (max-width: 520px) {
-      .uc-card {
-        min-height: 440px;
-        padding: 44px 22px 36px;
-      }
     }
   </style>
 </head>
 <body>
-  <main class="uc-card">
-    <div class="uc-bg" aria-hidden="true"></div>
-    <div class="uc-overlay" aria-hidden="true"></div>
+  <div class="uc-bg-wrapper" aria-hidden="true">
+    <img
+      class="uc-bg-img"
+      src="https://res.cloudinary.com/m2wkzk6f/image/upload/w_800,f_auto,q_auto/v1797316600/499233729_4043517135896617_2676625894680889157_n.webp"
+      alt="Parroquia Nuestra Madre Santísima de la Luz"
+    />
+  </div>
+  <div class="uc-overlay" aria-hidden="true"></div>
 
+  <main class="uc-stage">
     <div class="uc-content">
       <h1>En construcción</h1>
       <p class="subtitle">
@@ -178,7 +181,7 @@
         rel="noopener noreferrer"
         aria-label="Facebook de la Parroquia Nuestra Madre Santísima de la Luz"
         title="Visitar página de Facebook">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
         </svg>
       </a>
