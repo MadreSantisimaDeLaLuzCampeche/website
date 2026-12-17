@@ -3,201 +3,1027 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>En construcción — Parroquia Nuestra Madre Santísima de La Luz</title>
+  <title>Parroquia de Nuestra Madre Santísima de La Luz — Concordia, Campeche</title>
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/m2wkzk6f/image/upload/w_64,h_64,c_fill,q_auto,f_png/v1797398345/465559997_3870772546504411_7376030489012002117_n_1.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --bg-page: #faf8f5;
+      --brand-blue: #163a6c;
+      --brand-blue-dark: #0b203f;
+      --brand-gold: #eab308;
+      --brand-gold-soft: #e8c36a;
+      --brand-gold-light: #f3ce78;
+      --brand-brown: #6e472b;
+      --text-main: #231f20;
+      --text-muted: #5c534b;
+      --border-soft: #e2d7ca;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      min-height: 100vh;
-      background-color: #0e1116;
-      color: #ffffff;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      overflow: hidden;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Fondo a pantalla completa con la imagen cargada a 800px */
-    .uc-bg-wrapper {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      overflow: hidden;
+    /* =========================================================
+       1. NAVBAR MINIMALISTA (ESCRITORIO: SOLO LOGO + ENLACES)
+       ========================================================= */
+    .main-navbar {
+      background-color: var(--brand-blue);
+      color: #ffffff;
+      padding: 12px 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 20px rgba(16, 42, 80, 0.16);
+      height: 78px;
     }
 
-    .uc-bg-img {
-      width: 100%;
-      height: 100%;
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-brand:hover { transform: scale(1.04); }
+
+    .nav-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
       object-fit: cover;
-      object-position: center;
-      filter: blur(5px) brightness(0.48);
-      transform: scale(1.03);
+      background-color: #ffffff;
+      padding: 1px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
       display: block;
     }
 
-    .uc-overlay {
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(12, 16, 22, 0.42) 0%, rgba(8, 12, 18, 0.72) 100%);
-      z-index: 2;
-    }
-
-    /* Contenido centrado sobre toda la pantalla */
-    .uc-stage {
-      position: relative;
-      z-index: 3;
-      width: 100%;
-      height: 100%;
-      min-height: 100vh;
+    .nav-menu {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 32px 24px;
+      gap: 28px;
     }
 
-    .uc-content {
-      width: 100%;
-      max-width: 580px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    h1 {
-      font-family: 'Oswald', sans-serif;
-      font-size: clamp(2.6rem, 6.5vw, 4.1rem);
+    .nav-menu a {
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      font-size: 14px;
       font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      line-height: 1.12;
-      color: #ffffff;
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
-      margin-bottom: 16px;
+      transition: color 0.15s;
     }
 
-    .subtitle {
-      font-size: clamp(0.92rem, 2.1vw, 1.05rem);
-      font-weight: 400;
-      letter-spacing: 0.03em;
-      line-height: 1.6;
-      color: #f1f5f9;
-      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.65);
-      margin-bottom: 26px;
-    }
+    .nav-menu a:hover { color: #fde047; }
 
-    .ready-kicker {
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #e2e8f0;
-      margin-bottom: 12px;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
-    }
-
-    /* Barra de progreso */
-    .progress-wrapper {
-      width: 100%;
-      max-width: 320px;
-      margin-bottom: 44px;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background-color: rgba(255, 255, 255, 0.78);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      width: 75%;
-      height: 100%;
-      background-color: #7ca5d8;
-    }
-
-    .progress-labels {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      font-weight: 600;
-      color: #e2e8f0;
-      margin-top: 6px;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
-    }
-
-    /* Único enlace circular de Facebook */
-    .social-link {
-      width: 46px;
-      height: 46px;
+    .nav-fb-icon {
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.8);
-      background-color: rgba(0, 0, 0, 0.25);
-      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background-color: rgba(255, 255, 255, 0.08);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      text-decoration: none;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      color: #ffffff !important;
+      transition: background-color 0.2s, border-color 0.2s;
     }
 
-    .social-link:hover {
-      background-color: rgba(255, 255, 255, 0.18);
+    .nav-fb-icon:hover {
+      background-color: rgba(255, 255, 255, 0.2);
       border-color: #ffffff;
+    }
+
+    /* Botón hamburguesa (oculto en escritorio) */
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background-color: #ffffff;
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+
+    .nav-toggle.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.is-open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Menú desplegable móvil */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      background-color: var(--brand-blue-dark);
+      border-bottom: 1px solid rgba(234, 179, 8, 0.28);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      z-index: 49;
+      flex-direction: column;
+      padding: 12px 6vw 22px;
+      gap: 4px;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .mobile-drawer.is-open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .mobile-drawer a {
+      color: rgba(255, 255, 255, 0.94);
+      text-decoration: none;
+      font-size: 15.5px;
+      font-weight: 500;
+      padding: 13px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mobile-drawer a:last-child {
+      border-bottom: none;
+      color: var(--brand-gold-light);
+      font-weight: 600;
+      justify-content: flex-start;
+      gap: 10px;
+      padding-top: 16px;
+    }
+
+    /* =========================================================
+       2. HERO SLIDER (ESCRITORIO INTACTO)
+       ========================================================= */
+    .hero-slider {
+      position: relative;
+      background:
+        radial-gradient(circle at 24% 48%, rgba(44, 102, 184, 0.55) 0%, rgba(16, 42, 80, 0) 52%),
+        radial-gradient(circle at 82% 20%, rgba(234, 179, 8, 0.10) 0%, rgba(16, 42, 80, 0) 45%),
+        linear-gradient(135deg, #091930 0%, #12315e 48%, #0b203f 100%);
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .slides-track {
+      display: flex;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 100%;
+    }
+
+    .hero-slide {
+      min-width: 100%;
+      min-height: 490px;
+      padding: 56px 5vw 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* ---------- SLIDE 1 ---------- */
+    .hero-inner {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero-arch-card {
+      width: 100%;
+      max-width: 330px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 10px;
+      border-radius: 175px 175px 22px 22px;
+      box-shadow: 0 22px 48px rgba(8, 20, 40, 0.38);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+    }
+
+    .hero-arch-inner {
+      border-radius: 165px 165px 14px 14px;
+      overflow: hidden;
+      background-color: #f4efe8;
+    }
+
+    .hero-arch-inner img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
+
+    .hero-eyebrow {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f6df9b;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 4.6vw, 4rem);
+      font-weight: 700;
+      line-height: 1.06;
+      color: #ffffff;
+      margin-bottom: 22px;
+    }
+
+    .hero-divider {
+      width: 56px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--brand-gold) 0%, rgba(234, 179, 8, 0.2) 100%);
+      margin-bottom: 26px;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .btn-gold {
+      background-color: var(--brand-gold);
+      color: #181305;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 13px 28px;
+      border-radius: 999px;
+      transition: transform 0.15s, background-color 0.15s;
+    }
+    .btn-gold:hover { background-color: #facc15; transform: translateY(-1px); }
+
+    .btn-outline-light {
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 26px;
+      border-radius: 999px;
+      transition: background-color 0.15s;
+    }
+    .btn-outline-light:hover { background-color: rgba(255, 255, 255, 0.14); }
+
+    /* ---------- SLIDE 2 ---------- */
+    .hero-slide-featured {
+      padding: 0;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(234, 179, 8, 0.22) 0%, rgba(16, 42, 80, 0) 34%),
+        radial-gradient(circle at 78% 40%, rgba(56, 114, 196, 0.34) 0%, rgba(11, 32, 63, 0) 44%),
+        radial-gradient(circle at 50% 45%, #163a6c 0%, #0f294d 58%, #08182e 100%);
+      overflow: hidden;
+    }
+
+    .sparkles-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cross-svg {
+      position: absolute;
+      top: 7%;
+      right: 4.5%;
+      width: clamp(54px, 6.5vw, 88px);
+      z-index: 2;
+      pointer-events: none;
+      filter: drop-shadow(0 0 16px rgba(243, 206, 120, 0.4));
+    }
+
+    .featured-inner {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 56px 5vw 72px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .featured-copy-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .copy-box {
+      border: 2.2px solid var(--brand-gold-soft);
+      border-radius: 26px;
+      padding: clamp(28px, 3.8vw, 48px) clamp(24px, 3.6vw, 52px);
+      text-align: center;
+      background: rgba(11, 32, 63, 0.24);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+      width: 100%;
+      max-width: 620px;
+    }
+
+    .headline-line1 {
+      font-family: 'Montserrat', sans-serif;
+      color: #ffffff;
+      font-size: clamp(0.9rem, 1.35vw, 1.25rem);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      opacity: 0.92;
+    }
+
+    .headline-main {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--brand-gold-light);
+      font-size: clamp(2rem, 3.9vw, 3.45rem);
+      line-height: 1.06;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.28);
+    }
+
+    .parish-badge {
+      margin-top: -22px;
+      position: relative;
+      z-index: 4;
+      background-color: var(--brand-blue-dark);
+      border: 2px solid var(--brand-gold-soft);
+      border-radius: 10px;
+      padding: 8px 22px;
+      text-align: center;
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      text-decoration: none;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .parish-badge:hover {
+      background-color: var(--brand-blue);
       transform: translateY(-2px);
+    }
+
+    .parish-badge .badge-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      color: var(--brand-gold-light);
+      font-size: 0.9rem;
+      line-height: 1.2;
+      display: block;
+      letter-spacing: 0.04em;
+    }
+
+    .parish-badge .badge-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+      margin-top: 2px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .featured-image-slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .white-frame {
+      width: 100%;
+      max-width: 315px;
+      aspect-ratio: 3 / 3.85;
+      background-color: #ffffff;
+      border: 8px solid #ffffff;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48);
+    }
+
+    .white-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.13);
+      display: block;
+    }
+
+    /* Flechas de navegación */
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background-color: rgba(10, 20, 38, 0.45);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 12;
+      transition: background-color 0.2s, border-color 0.2s;
+      backdrop-filter: blur(4px);
+    }
+    .slider-arrow:hover { background-color: rgba(255, 255, 255, 0.22); border-color: #ffffff; }
+    .slider-arrow.prev { left: 18px; }
+    .slider-arrow.next { right: 18px; }
+
+    /* Indicadores inferiores */
+    .slider-controls {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .slider-dot {
+      width: 28px;
+      height: 5px;
+      border-radius: 999px;
+      border: none;
+      background-color: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: background-color 0.25s, width 0.25s;
+    }
+    .slider-dot.is-active { width: 44px; background-color: var(--brand-gold); }
+
+    /* =========================================================
+       3. SECCIÓN PRINCIPAL: HORARIOS Y UBICACIÓN
+       ========================================================= */
+    .schedules-section {
+      max-width: 1120px;
+      margin: 64px auto;
+      padding: 0 5vw;
+    }
+
+    .section-heading { margin-bottom: 28px; }
+
+    .section-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-brown);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      font-weight: 700;
+      color: var(--brand-blue-dark);
+      line-height: 1.12;
+    }
+
+    .schedules-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    .info-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(35, 31, 32, 0.03);
+    }
+
+    .info-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brand-blue-dark);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f0eae1;
+    }
+
+    .schedule-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding: 7px 0;
+      font-size: 14px;
+      border-bottom: 1px dashed #ece4d8;
+    }
+    .schedule-row:last-child { border-bottom: none; }
+    .schedule-row strong { color: var(--brand-brown); font-weight: 700; white-space: nowrap; }
+    .schedule-note { margin-top: 12px; font-size: 12.5px; color: var(--text-muted); }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 16px;
+      background-color: var(--brand-blue);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      transition: background-color 0.2s;
+    }
+    .map-btn:hover { background-color: var(--brand-blue-dark); }
+
+    /* =========================================================
+       4. FOOTER
+       ========================================================= */
+    .site-footer {
+      background-color: #ece1d3;
+      border-top: 1px solid #dfd1bf;
+      padding: 36px 5vw;
+      text-align: center;
+      color: #5c4636;
+      font-size: 13px;
+    }
+    .site-footer strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      color: #3d2614;
+      margin-bottom: 4px;
+    }
+
+    /* =========================================================
+       5. RESPONSIVO — TABLET
+       ========================================================= */
+    @media (max-width: 960px) {
+      .hero-inner, .featured-inner { grid-template-columns: 1fr; text-align: center; gap: 32px; }
+      .hero-copy { align-items: center; text-align: center; }
+      .hero-divider { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .cross-svg { display: none; }
+      .schedules-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =========================================================
+       6. VERSIÓN MOBILE (PANTALLA COMPLETA 16:9 SIN SCROLL + MENÚ SÁNDWICH)
+       ========================================================= */
+    @media (max-width: 740px) {
+      .main-navbar {
+        height: 68px;
+        padding: 10px 5vw;
+      }
+
+      .nav-logo {
+        width: 46px;
+        height: 46px;
+      }
+
+      .nav-menu { display: none; }
+      .nav-toggle { display: inline-flex; }
+      .mobile-drawer { display: flex; }
+
+      /* El slider ocupa exactamente el resto de la pantalla sin scroll */
+      .hero-slider {
+        height: calc(100svh - 68px);
+        min-height: 480px;
+        max-height: 820px;
+      }
+
+      .slides-track {
+        height: 100%;
+      }
+
+      .hero-slide {
+        height: 100%;
+        min-height: 0;
+        padding: 20px 6vw 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Slide 1 en móvil: todo cabe sin scroll */
+      .hero-inner {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .hero-arch-card {
+        max-width: 195px;
+        width: auto;
+        padding: 7px;
+      }
+
+      .hero-arch-inner img {
+        max-height: 31svh;
+        width: auto;
+        margin: 0 auto;
+      }
+
+      .hero-eyebrow {
+        font-size: 9.5px;
+        margin-bottom: 6px;
+      }
+
+      .hero-title {
+        font-size: clamp(1.75rem, 6.8vw, 2.25rem);
+        margin-bottom: 12px;
+      }
+
+      .hero-divider {
+        margin-bottom: 16px;
+        width: 44px;
+      }
+
+      .hero-actions {
+        gap: 10px;
+        justify-content: center;
+      }
+
+      .btn-gold, .btn-outline-light {
+        font-size: 13px;
+        padding: 11px 20px;
+      }
+
+      /* Slide 2 en móvil: todo cabe sin scroll */
+      .hero-slide-featured {
+        padding: 0;
+      }
+
+      .featured-inner {
+        height: 100%;
+        padding: 20px 6vw 52px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .copy-box {
+        padding: 20px 18px 26px;
+        border-radius: 20px;
+        max-width: 100%;
+      }
+
+      .headline-line1 {
+        font-size: 0.78rem;
+        margin-bottom: 6px;
+      }
+
+      .headline-main {
+        font-size: clamp(1.65rem, 6.6vw, 2.2rem);
+      }
+
+      .parish-badge {
+        margin-top: -18px;
+        padding: 6px 18px;
+      }
+
+      .parish-badge .badge-title { font-size: 0.8rem; }
+      .parish-badge .badge-sub { font-size: 0.58rem; }
+
+      .white-frame {
+        max-width: 200px;
+        width: auto;
+        border-width: 6px;
+      }
+
+      .white-frame img {
+        max-height: 30svh;
+      }
+
+      /* Controles y flechas compactos en móvil */
+      .slider-arrow {
+        width: 32px;
+        height: 32px;
+      }
+      .slider-arrow.prev { left: 8px; }
+      .slider-arrow.next { right: 8px; }
+
+      .slider-controls {
+        bottom: 16px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="uc-bg-wrapper" aria-hidden="true">
-    <img
-      class="uc-bg-img"
-      src="https://res.cloudinary.com/m2wkzk6f/image/upload/w_800,f_auto,q_auto/v1797316600/499233729_4043517135896617_2676625894680889157_n.webp"
-      alt="Parroquia Nuestra Madre Santísima de La Luz"
-    />
-  </div>
-  <div class="uc-overlay" aria-hidden="true"></div>
 
-  <main class="uc-stage">
-    <div class="uc-content">
-      <h1>En construcción</h1>
-      <p class="subtitle">
-        Estamos terminando el Sitio Web de la Parroquia de Nuestra Madre Santísima de La Luz, Concordia, Campeche
-      </p>
+  <!-- 1. NAVBAR MINIMALISTA (SOLO LOGO + ENLACES EN PC / SÁNDWICH EN MOBILE) -->
+  <header class="main-navbar">
+    <a href="#" class="nav-brand" aria-label="Inicio — Parroquia Nuestra Madre Santísima de La Luz">
+      <img
+        class="nav-logo"
+        src="https://res.cloudinary.com/m2wkzk6f/image/upload/w_128,h_128,c_fill,q_auto,f_png/v1797398345/465559997_3870772546504411_7376030489012002117_n_1.png"
+        alt="Escudo Parroquia Nuestra Madre Santísima de La Luz"
+      />
+    </a>
 
-      <div class="ready-kicker">Pronto estará disponible</div>
-
-      <div class="progress-wrapper">
-        <div class="progress-track">
-          <div class="progress-fill"></div>
-        </div>
-        <div class="progress-labels">
-          <span>0%</span>
-          <span>100%</span>
-        </div>
-      </div>
-
+    <nav class="nav-menu" aria-label="Menú principal">
+      <a href="#horarios">Horarios</a>
+      <a href="#grupos">Grupos Parroquiales</a>
+      <a href="#advocacion">Nuestra Patrona</a>
       <a
-        class="social-link"
         href="https://www.facebook.com/madre.santisima.de.la.luz.campeche"
         target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Facebook de la Parroquia Nuestra Madre Santísima de La Luz"
-        title="Visitar página de Facebook">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        rel="noopener"
+        class="nav-fb-icon"
+        aria-label="Facebook Oficial"
+        title="Facebook Oficial">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
         </svg>
       </a>
+    </nav>
+
+    <!-- Botón hamburguesa solo para móvil -->
+    <button
+      type="button"
+      class="nav-toggle"
+      id="navToggle"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="mobileDrawer">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Menú desplegable móvil -->
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Menú móvil">
+    <a href="#horarios">Horarios</a>
+    <a href="#grupos">Grupos Parroquiales</a>
+    <a href="#advocacion">Nuestra Patrona</a>
+    <a
+      href="https://www.facebook.com/madre.santisima.de.la.luz.campeche"
+      target="_blank"
+      rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+      </svg>
+      Facebook Oficial
+    </a>
+  </nav>
+
+  <!-- 2. HERO SLIDER -->
+  <section class="hero-slider" id="heroSlider" aria-label="Portada principal">
+    <div class="slides-track" id="slidesTrack">
+
+      <!-- SLIDE 1: NUESTRA MADRE SANTÍSIMA DE LA LUZ -->
+      <div class="hero-slide">
+        <div class="hero-inner">
+          <div class="hero-arch-card">
+            <div class="hero-arch-inner">
+              <img
+                src="https://res.cloudinary.com/m2wkzk6f/image/upload/v1796573638/images.jpg"
+                alt="Nuestra Madre Santísima de La Luz"
+              />
+            </div>
+          </div>
+
+          <div class="hero-copy">
+            <h1 class="hero-title">
+              <span class="hero-eyebrow">Campeche, México. Ciudad Concordia</span>
+              Nuestra Madre Santísima<br>de La Luz
+            </h1>
+            <div class="hero-divider" aria-hidden="true"></div>
+            <div class="hero-actions">
+              <a href="#horarios" class="btn-gold">Horarios de Misa</a>
+              <a href="#ubicacion" class="btn-outline-light">Dónde está la iglesia</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 2: NUEVO DISEÑO AZUL MARIANO + MARCO DORADO + MARCO BLANCO -->
+      <div class="hero-slide hero-slide-featured" id="grupos">
+        <svg class="sparkles-layer" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="glowPt" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff7d6" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#f3ce78" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="95" cy="52" r="3" fill="url(#glowPt)" />
+          <circle cx="185" cy="88" r="2.5" fill="url(#glowPt)" />
+          <circle cx="290" cy="44" r="3.5" fill="url(#glowPt)" />
+          <circle cx="345" cy="115" r="2" fill="url(#glowPt)" />
+          <path d="M312 105 L315 117 L327 120 L315 123 L312 135 L309 123 L297 120 L309 117 Z" fill="#fff2c2" opacity="0.7"/>
+          <path d="M1198 48 L1200 55 L1207 57 L1200 59 L1198 66 L1196 59 L1189 57 L1196 55 Z" fill="#fff2c2" opacity="0.65"/>
+          <path d="M148 510 L150 517 L157 519 L150 521 L148 528 L146 521 L139 519 L146 517 Z" fill="#f3ce78" opacity="0.6"/>
+        </svg>
+
+        <svg class="cross-svg" viewBox="0 0 120 140">
+          <g stroke="#f3d485" stroke-width="2.5" stroke-linecap="round" fill="rgba(243, 212, 133, 0.12)">
+            <path d="M54 10 H66 V48 H104 V60 H66 V128 H54 V60 H16 V48 H54 Z" />
+          </g>
+          <circle cx="60" cy="54" r="4" fill="#fff2c2" opacity="0.85" />
+        </svg>
+
+        <div class="featured-inner">
+          <div class="featured-copy-wrap">
+            <div class="copy-box">
+              <div class="headline-line1">Parroquia de</div>
+              <h2 class="headline-main">Nuestra Madre Santísima<br>de La Luz</h2>
+            </div>
+            <a href="#ubicacion" class="parish-badge">
+              <span class="badge-title">Ciudad Concordia</span>
+              <span class="badge-sub">Campeche, México</span>
+            </a>
+          </div>
+
+          <div class="featured-image-slot">
+            <div class="white-frame">
+              <img
+                src="https://res.cloudinary.com/m2wkzk6f/image/upload/v1796573638/images.jpg"
+                alt="Nuestra Madre Santísima de La Luz"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
-  </main>
+
+    <!-- Flechas de navegación -->
+    <button type="button" class="slider-arrow prev" id="prevSlideBtn" aria-label="Portada anterior">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <button type="button" class="slider-arrow next" id="nextSlideBtn" aria-label="Siguiente portada">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+
+    <!-- Indicadores del Slider -->
+    <div class="slider-controls" aria-label="Cambiar diapositiva">
+      <button type="button" class="slider-dot is-active" data-slide="0" aria-label="Ir a portada 1"></button>
+      <button type="button" class="slider-dot" data-slide="1" aria-label="Ir a portada 2"></button>
+    </div>
+  </section>
+
+  <!-- 3. HORARIOS REALES Y UBICACIÓN -->
+  <section class="schedules-section" id="horarios">
+    <div class="section-heading">
+      <div class="section-kicker">Vida Parroquial</div>
+      <h2 class="section-title">Horarios de Celebraciones y Ubicación</h2>
+    </div>
+
+    <div class="schedules-grid">
+      <div class="info-card">
+        <div>
+          <h3>Horarios de Misa</h3>
+          <div class="schedule-row"><span>Martes a Sábado</span><strong>7:00 PM</strong></div>
+          <div class="schedule-row"><span>Domingo (Infantil)</span><strong>10:00 AM</strong></div>
+          <div class="schedule-row"><span>Domingo (Solemne)</span><strong>12:00 PM</strong></div>
+          <div class="schedule-row"><span>Domingo (Juvenil)</span><strong>7:00 PM</strong></div>
+        </div>
+        <div class="schedule-note">Párroco: P. Marcos Adrián Rosado Yah</div>
+      </div>
+
+      <div class="info-card">
+        <div>
+          <h3>Oración y Confesiones</h3>
+          <div class="schedule-row"><span>Rosario (Mar, Mié, Vie y Sáb)</span><strong>6:00 PM</strong></div>
+          <div class="schedule-row"><span>Hora Santa (Jueves)</span><strong>6:00 PM</strong></div>
+          <div class="schedule-row"><span>Confesiones (Mar a Vie)</span><strong>6:00 – 6:50 PM</strong></div>
+        </div>
+        <div class="schedule-note">Lunes sin celebraciones litúrgicas ordinarias.</div>
+      </div>
+
+      <div class="info-card" id="ubicacion">
+        <div>
+          <h3>Dónde está la iglesia</h3>
+          <p style="font-size: 14.5px; color: var(--text-muted); line-height: 1.6;">
+            Ciudad Concordia, San Francisco de Campeche, Campeche, México.
+          </p>
+        </div>
+        <a
+          class="map-btn"
+          href="https://www.google.com/maps/search/?api=1&query=Parroquia+Nuestra+Madre+Santisima+de+la+Luz+Concordia+Campeche"
+          target="_blank"
+          rel="noopener">
+          Abrir en Google Maps
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FOOTER -->
+  <footer class="site-footer" id="advocacion">
+    <strong>Parroquia de Nuestra Madre Santísima de La Luz</strong>
+    <span>Cd. Concordia, San Francisco de Campeche · P. Marcos Adrián Rosado Yah, Párroco</span>
+  </footer>
+
+  <script>
+    // Menú sándwich móvil
+    const navToggle = document.getElementById('navToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = mobileDrawer.classList.toggle('is-open');
+      navToggle.classList.toggle('is-open', isOpen);
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+      navToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+    });
+
+    // Cerrar el menú móvil al tocar cualquier enlace
+    mobileDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('is-open');
+        navToggle.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.setAttribute('aria-label', 'Abrir menú');
+      });
+    });
+
+    // Slider automático cada 8 segundos
+    const slidesTrack = document.getElementById('slidesTrack');
+    const dots = document.querySelectorAll('.slider-dot');
+    const totalSlides = dots.length;
+    let currentSlide = 0;
+    let sliderTimer;
+
+    function goToSlide(index) {
+      currentSlide = (index + totalSlides) % totalSlides;
+      slidesTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((dot, i) => dot.classList.toggle('is-active', i === currentSlide));
+    }
+
+    function startAutoSlide() {
+      stopAutoSlide();
+      sliderTimer = setInterval(() => goToSlide(currentSlide + 1), 8000);
+    }
+
+    function stopAutoSlide() {
+      if (sliderTimer) clearInterval(sliderTimer);
+    }
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        goToSlide(Number(dot.dataset.slide));
+        startAutoSlide();
+      });
+    });
+
+    document.getElementById('prevSlideBtn').addEventListener('click', () => {
+      goToSlide(currentSlide - 1);
+      startAutoSlide();
+    });
+
+    document.getElementById('nextSlideBtn').addEventListener('click', () => {
+      goToSlide(currentSlide + 1);
+      startAutoSlide();
+    });
+
+    startAutoSlide();
+  </script>
 </body>
 </html>
