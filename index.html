@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="https://res.cloudinary.com/m2wkzk6f/image/upload/w_64,h_64,c_fill,q_auto,f_png/v1797398345/465559997_3870772546504411_7376030489012002117_n_1.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-page: #faf8f5;
@@ -15,7 +15,7 @@
       --brand-blue-dark: #0b203f;
       --brand-gold: #eab308;
       --brand-gold-soft: #e8c36a;
-      --brand-gold-light: #f3ce78;
+      --brand-gold-light: #f6df9b;
       --brand-brown: #6e472b;
       --text-main: #231f20;
       --text-muted: #5c534b;
@@ -184,7 +184,7 @@
     }
 
     /* =========================================================
-       2. HERO SLIDER (ESCRITORIO INTACTO)
+       2. HERO SLIDER
        ========================================================= */
     .hero-slider {
       position: relative;
@@ -249,16 +249,6 @@
 
     .hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
 
-    .hero-eyebrow {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #f6df9b;
-      margin-bottom: 8px;
-    }
-
     .hero-title {
       font-family: var(--font-serif);
       font-size: clamp(2.5rem, 4.6vw, 4rem);
@@ -301,13 +291,13 @@
     }
     .btn-outline-light:hover { background-color: rgba(255, 255, 255, 0.14); }
 
-    /* ---------- SLIDE 2 ---------- */
+    /* ---------- SLIDE 2 (AZUL MARIANO ARMONIZADO CON NAVBAR) ---------- */
     .hero-slide-featured {
       padding: 0;
       background:
-        radial-gradient(circle at 12% 16%, rgba(234, 179, 8, 0.22) 0%, rgba(16, 42, 80, 0) 34%),
-        radial-gradient(circle at 78% 40%, rgba(56, 114, 196, 0.34) 0%, rgba(11, 32, 63, 0) 44%),
-        radial-gradient(circle at 50% 45%, #163a6c 0%, #0f294d 58%, #08182e 100%);
+        radial-gradient(circle at 22% 45%, rgba(36, 91, 168, 0.45) 0%, rgba(22, 58, 108, 0) 55%),
+        radial-gradient(circle at 76% 32%, rgba(234, 179, 8, 0.10) 0%, rgba(22, 58, 108, 0) 45%),
+        linear-gradient(135deg, #163a6c 0%, #0f2c54 52%, #0a1d38 100%);
       overflow: hidden;
     }
 
@@ -324,21 +314,21 @@
       position: absolute;
       top: 7%;
       right: 4.5%;
-      width: clamp(54px, 6.5vw, 88px);
+      width: clamp(50px, 6vw, 80px);
       z-index: 2;
       pointer-events: none;
-      filter: drop-shadow(0 0 16px rgba(243, 206, 120, 0.4));
+      filter: drop-shadow(0 0 14px rgba(246, 223, 155, 0.35));
     }
 
     .featured-inner {
       position: relative;
       z-index: 3;
       width: 100%;
-      max-width: 1220px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 56px 5vw 72px;
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 1.18fr 0.82fr;
       gap: 44px;
       align-items: center;
     }
@@ -352,75 +342,69 @@
     }
 
     .copy-box {
-      border: 2.2px solid var(--brand-gold-soft);
+      border: 1.8px solid rgba(232, 195, 106, 0.72);
       border-radius: 26px;
-      padding: clamp(28px, 3.8vw, 48px) clamp(24px, 3.6vw, 52px);
+      padding: clamp(32px, 4.2vw, 52px) clamp(26px, 3.8vw, 56px);
       text-align: center;
-      background: rgba(11, 32, 63, 0.24);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+      background: rgba(11, 32, 63, 0.32);
+      box-shadow: 0 20px 44px rgba(6, 16, 32, 0.25);
       width: 100%;
-      max-width: 620px;
+      max-width: 600px;
     }
 
     .headline-line1 {
-      font-family: 'Montserrat', sans-serif;
-      color: #ffffff;
-      font-size: clamp(0.9rem, 1.35vw, 1.25rem);
+      font-family: var(--font-sans);
+      color: #e2e8f0;
+      font-size: clamp(0.85rem, 1.25vw, 1.05rem);
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      margin-bottom: 10px;
-      opacity: 0.92;
+      margin-bottom: 12px;
     }
 
     .headline-main {
       font-family: var(--font-serif);
       font-weight: 700;
       color: var(--brand-gold-light);
-      font-size: clamp(2rem, 3.9vw, 3.45rem);
-      line-height: 1.06;
-      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.28);
+      font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+      line-height: 1.04;
+      letter-spacing: -0.01em;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    }
+
+    .headline-main em {
+      font-style: italic;
+      font-weight: 600;
+      color: #ffffff;
     }
 
     .parish-badge {
       margin-top: -22px;
       position: relative;
       z-index: 4;
-      background-color: var(--brand-blue-dark);
-      border: 2px solid var(--brand-gold-soft);
-      border-radius: 10px;
-      padding: 8px 22px;
+      background-color: var(--brand-gold);
+      border: 2px solid #0b203f;
+      border-radius: 999px;
+      padding: 12px 32px;
       text-align: center;
-      color: #ffffff;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
       text-decoration: none;
       transition: transform 0.2s, background-color 0.2s;
     }
 
     .parish-badge:hover {
-      background-color: var(--brand-blue);
+      background-color: #facc15;
       transform: translateY(-2px);
     }
 
     .parish-badge .badge-title {
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--font-sans);
       font-weight: 700;
-      color: var(--brand-gold-light);
+      color: #181305;
       font-size: 0.9rem;
       line-height: 1.2;
       display: block;
-      letter-spacing: 0.04em;
-    }
-
-    .parish-badge .badge-sub {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.66rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      display: block;
-      margin-top: 2px;
-      color: rgba(255, 255, 255, 0.88);
+      letter-spacing: 0.02em;
     }
 
     .featured-image-slot {
@@ -437,14 +421,14 @@
       border: 8px solid #ffffff;
       border-radius: 6px;
       overflow: hidden;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
     }
 
     .white-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transform: scale(1.13);
+      object-position: center;
       display: block;
     }
 
@@ -495,86 +479,193 @@
     .slider-dot.is-active { width: 44px; background-color: var(--brand-gold); }
 
     /* =========================================================
-       3. SECCIÓN PRINCIPAL: HORARIOS Y UBICACIÓN
+       3. SECCIÓN REDISEÑADA: HORARIOS + IMAGEN MÁS GRANDE
        ========================================================= */
-    .schedules-section {
-      max-width: 1120px;
-      margin: 64px auto;
+    .schedules-editorial {
+      background:
+        radial-gradient(circle at 88% 45%, rgba(234, 179, 8, 0.10) 0%, rgba(250, 248, 245, 0) 48%),
+        linear-gradient(135deg, #f3f7fa 0%, #faf8f5 55%, #f5efe6 100%);
+      padding: 72px 5vw;
+      border-bottom: 1px solid var(--border-soft);
+      overflow: hidden;
+    }
+
+    .schedules-editorial-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .editorial-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 3.8vw, 3.25rem);
+      font-weight: 700;
+      color: var(--brand-blue-dark);
+      line-height: 1.06;
+      margin-bottom: 30px;
+    }
+
+    .editorial-heading span {
+      display: block;
+      font-style: italic;
+      color: #a67c2e;
+    }
+
+    .schedule-columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 8px;
+    }
+
+    .schedule-col h3 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--brand-brown);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid rgba(234, 179, 8, 0.55);
+    }
+
+    .schedule-col-stack .schedule-block {
+      margin-bottom: 18px;
+    }
+    .schedule-col-stack .schedule-block:last-child {
+      margin-bottom: 0;
+    }
+    .schedule-col-stack .schedule-block h3 {
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+      padding-bottom: 5px;
+    }
+
+    .schedule-item { margin-bottom: 14px; }
+    .schedule-item:last-child { margin-bottom: 0; }
+
+    .schedule-item .day-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--brand-blue-dark);
+    }
+
+    .schedule-item .time-val {
+      display: block;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.48;
+    }
+
+    .parish-priest-note {
+      margin-top: 32px;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--brand-blue-dark);
+      border-left: 4px solid var(--brand-gold);
+      padding-left: 14px;
+    }
+
+    .guadalupe-figure {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .guadalupe-figure img {
+      width: 100%;
+      max-width: 430px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 20px 34px rgba(16, 42, 80, 0.16));
+    }
+
+    /* =========================================================
+       4. SECCIÓN DE UBICACIÓN CON GOOGLE MAPS (SIN TARJETA FLOTANTE)
+       ========================================================= */
+    .location-section {
+      max-width: 1180px;
+      margin: 64px auto 72px;
       padding: 0 5vw;
     }
 
-    .section-heading { margin-bottom: 28px; }
-
-    .section-kicker {
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--brand-brown);
-      margin-bottom: 6px;
+    .location-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      box-shadow: 0 12px 32px rgba(35, 31, 32, 0.05);
     }
 
-    .section-title {
+    .location-info {
+      padding: 38px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .location-title {
       font-family: var(--font-serif);
-      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      font-size: clamp(1.9rem, 2.8vw, 2.5rem);
       font-weight: 700;
       color: var(--brand-blue-dark);
       line-height: 1.12;
-    }
-
-    .schedules-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-
-    .info-card {
-      background-color: #ffffff;
-      border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 26px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 4px 16px rgba(35, 31, 32, 0.03);
-    }
-
-    .info-card h3 {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--brand-blue-dark);
       margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #f0eae1;
     }
 
-    .schedule-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      padding: 7px 0;
-      font-size: 14px;
-      border-bottom: 1px dashed #ece4d8;
+    .location-address {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 24px;
     }
-    .schedule-row:last-child { border-bottom: none; }
-    .schedule-row strong { color: var(--brand-brown); font-weight: 700; white-space: nowrap; }
-    .schedule-note { margin-top: 12px; font-size: 12.5px; color: var(--text-muted); }
 
     .map-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-top: 16px;
       background-color: var(--brand-blue);
       color: #ffffff;
       text-decoration: none;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
-      padding: 10px 18px;
+      padding: 12px 24px;
       border-radius: 999px;
-      transition: background-color 0.2s;
+      transition: background-color 0.2s, transform 0.15s;
     }
-    .map-btn:hover { background-color: var(--brand-blue-dark); }
+
+    .map-btn:hover {
+      background-color: var(--brand-blue-dark);
+      transform: translateY(-1px);
+    }
+
+    .location-map-wrap {
+      height: 360px;
+      width: 100%;
+      background-color: #ece6dc;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .location-map-wrap iframe {
+      width: 100%;
+      height: calc(100% + 145px);
+      margin-top: -145px;
+      border: 0;
+      display: block;
+    }
 
     /* =========================================================
-       4. FOOTER
+       5. FOOTER
        ========================================================= */
     .site-footer {
       background-color: #ece1d3;
@@ -593,7 +684,7 @@
     }
 
     /* =========================================================
-       5. RESPONSIVO — TABLET
+       6. RESPONSIVO — TABLET
        ========================================================= */
     @media (max-width: 960px) {
       .hero-inner, .featured-inner { grid-template-columns: 1fr; text-align: center; gap: 32px; }
@@ -601,11 +692,25 @@
       .hero-divider { margin-left: auto; margin-right: auto; }
       .hero-actions { justify-content: center; }
       .cross-svg { display: none; }
-      .schedules-grid { grid-template-columns: 1fr; }
+
+      .schedules-editorial-inner {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .schedule-columns {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .location-card {
+        grid-template-columns: 1fr;
+      }
+      .location-info {
+        padding: 30px 24px;
+      }
     }
 
     /* =========================================================
-       6. VERSIÓN MOBILE (PANTALLA COMPLETA 16:9 SIN SCROLL + MENÚ SÁNDWICH)
+       7. VERSIÓN MOBILE (PANTALLA COMPLETA SIN SCROLL + MENÚ SÁNDWICH)
        ========================================================= */
     @media (max-width: 740px) {
       .main-navbar {
@@ -622,16 +727,13 @@
       .nav-toggle { display: inline-flex; }
       .mobile-drawer { display: flex; }
 
-      /* El slider ocupa exactamente el resto de la pantalla sin scroll */
       .hero-slider {
         height: calc(100svh - 68px);
         min-height: 480px;
         max-height: 820px;
       }
 
-      .slides-track {
-        height: 100%;
-      }
+      .slides-track { height: 100%; }
 
       .hero-slide {
         height: 100%;
@@ -642,7 +744,6 @@
         justify-content: center;
       }
 
-      /* Slide 1 en móvil: todo cabe sin scroll */
       .hero-inner {
         height: 100%;
         display: flex;
@@ -664,35 +765,16 @@
         margin: 0 auto;
       }
 
-      .hero-eyebrow {
-        font-size: 9.5px;
-        margin-bottom: 6px;
-      }
-
-      .hero-title {
-        font-size: clamp(1.75rem, 6.8vw, 2.25rem);
-        margin-bottom: 12px;
-      }
-
-      .hero-divider {
-        margin-bottom: 16px;
-        width: 44px;
-      }
-
-      .hero-actions {
-        gap: 10px;
-        justify-content: center;
-      }
+      .hero-title { font-size: clamp(1.75rem, 6.8vw, 2.25rem); margin-bottom: 12px; }
+      .hero-divider { margin-bottom: 16px; width: 44px; }
+      .hero-actions { gap: 10px; justify-content: center; }
 
       .btn-gold, .btn-outline-light {
         font-size: 13px;
         padding: 11px 20px;
       }
 
-      /* Slide 2 en móvil: todo cabe sin scroll */
-      .hero-slide-featured {
-        padding: 0;
-      }
+      .hero-slide-featured { padding: 0; }
 
       .featured-inner {
         height: 100%;
@@ -705,55 +787,42 @@
       }
 
       .copy-box {
-        padding: 20px 18px 26px;
+        padding: 22px 18px 28px;
         border-radius: 20px;
         max-width: 100%;
       }
 
-      .headline-line1 {
-        font-size: 0.78rem;
-        margin-bottom: 6px;
-      }
-
-      .headline-main {
-        font-size: clamp(1.65rem, 6.6vw, 2.2rem);
-      }
+      .headline-line1 { font-size: 0.78rem; letter-spacing: 0.18em; margin-bottom: 8px; }
+      .headline-main { font-size: clamp(1.65rem, 6.6vw, 2.2rem); }
 
       .parish-badge {
         margin-top: -18px;
-        padding: 6px 18px;
+        padding: 9px 24px;
       }
-
       .parish-badge .badge-title { font-size: 0.8rem; }
-      .parish-badge .badge-sub { font-size: 0.58rem; }
 
       .white-frame {
         max-width: 200px;
         width: auto;
         border-width: 6px;
       }
+      .white-frame img { max-height: 30svh; }
 
-      .white-frame img {
-        max-height: 30svh;
-      }
-
-      /* Controles y flechas compactos en móvil */
-      .slider-arrow {
-        width: 32px;
-        height: 32px;
-      }
+      .slider-arrow { width: 32px; height: 32px; }
       .slider-arrow.prev { left: 8px; }
       .slider-arrow.next { right: 8px; }
+      .slider-controls { bottom: 16px; }
 
-      .slider-controls {
-        bottom: 16px;
-      }
+      .schedules-editorial { padding: 52px 6vw; }
+      .parish-priest-note { font-size: 15.5px; }
+      .guadalupe-figure img { max-width: 300px; }
+      .location-map-wrap { height: 280px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. NAVBAR MINIMALISTA (SOLO LOGO + ENLACES EN PC / SÁNDWICH EN MOBILE) -->
+  <!-- 1. NAVBAR MINIMALISTA -->
   <header class="main-navbar">
     <a href="#" class="nav-brand" aria-label="Inicio — Parroquia Nuestra Madre Santísima de La Luz">
       <img
@@ -765,8 +834,8 @@
 
     <nav class="nav-menu" aria-label="Menú principal">
       <a href="#horarios">Horarios</a>
-      <a href="#grupos">Grupos Parroquiales</a>
-      <a href="#advocacion">Nuestra Patrona</a>
+      <a href="https://madresantisimadelaluzcampeche.online/conoce_los_grupos">Grupos Parroquiales</a>
+      <a href="#ubicacion">Ubicación</a>
       <a
         href="https://www.facebook.com/madre.santisima.de.la.luz.campeche"
         target="_blank"
@@ -780,7 +849,6 @@
       </a>
     </nav>
 
-    <!-- Botón hamburguesa solo para móvil -->
     <button
       type="button"
       class="nav-toggle"
@@ -797,8 +865,8 @@
   <!-- Menú desplegable móvil -->
   <nav class="mobile-drawer" id="mobileDrawer" aria-label="Menú móvil">
     <a href="#horarios">Horarios</a>
-    <a href="#grupos">Grupos Parroquiales</a>
-    <a href="#advocacion">Nuestra Patrona</a>
+    <a href="https://madresantisimadelaluzcampeche.online/conoce_los_grupos">Grupos Parroquiales</a>
+    <a href="#ubicacion">Ubicación</a>
     <a
       href="https://www.facebook.com/madre.santisima.de.la.luz.campeche"
       target="_blank"
@@ -828,7 +896,6 @@
 
           <div class="hero-copy">
             <h1 class="hero-title">
-              <span class="hero-eyebrow">Campeche, México. Ciudad Concordia</span>
               Nuestra Madre Santísima<br>de La Luz
             </h1>
             <div class="hero-divider" aria-hidden="true"></div>
@@ -840,48 +907,49 @@
         </div>
       </div>
 
-      <!-- SLIDE 2: NUEVO DISEÑO AZUL MARIANO + MARCO DORADO + MARCO BLANCO -->
+      <!-- SLIDE 2: CONOCE LOS GRUPOS -->
       <div class="hero-slide hero-slide-featured" id="grupos">
         <svg class="sparkles-layer" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice">
           <defs>
             <radialGradient id="glowPt" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fff7d6" stop-opacity="0.9"/>
-              <stop offset="100%" stop-color="#f3ce78" stop-opacity="0"/>
+              <stop offset="0%" stop-color="#fff7d6" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#f6df9b" stop-opacity="0"/>
             </radialGradient>
           </defs>
-          <circle cx="95" cy="52" r="3" fill="url(#glowPt)" />
-          <circle cx="185" cy="88" r="2.5" fill="url(#glowPt)" />
-          <circle cx="290" cy="44" r="3.5" fill="url(#glowPt)" />
+          <circle cx="95" cy="52" r="2.8" fill="url(#glowPt)" />
+          <circle cx="185" cy="88" r="2.2" fill="url(#glowPt)" />
+          <circle cx="290" cy="44" r="3" fill="url(#glowPt)" />
           <circle cx="345" cy="115" r="2" fill="url(#glowPt)" />
-          <path d="M312 105 L315 117 L327 120 L315 123 L312 135 L309 123 L297 120 L309 117 Z" fill="#fff2c2" opacity="0.7"/>
-          <path d="M1198 48 L1200 55 L1207 57 L1200 59 L1198 66 L1196 59 L1189 57 L1196 55 Z" fill="#fff2c2" opacity="0.65"/>
-          <path d="M148 510 L150 517 L157 519 L150 521 L148 528 L146 521 L139 519 L146 517 Z" fill="#f3ce78" opacity="0.6"/>
+          <path d="M312 105 L315 117 L327 120 L315 123 L312 135 L309 123 L297 120 L309 117 Z" fill="#fff2c2" opacity="0.65"/>
+          <path d="M1198 48 L1200 55 L1207 57 L1200 59 L1198 66 L1196 59 L1189 57 L1196 55 Z" fill="#fff2c2" opacity="0.6"/>
+          <path d="M148 510 L150 517 L157 519 L150 521 L148 528 L146 521 L139 519 L146 517 Z" fill="#f6df9b" opacity="0.55"/>
         </svg>
 
         <svg class="cross-svg" viewBox="0 0 120 140">
-          <g stroke="#f3d485" stroke-width="2.5" stroke-linecap="round" fill="rgba(243, 212, 133, 0.12)">
+          <g stroke="#f6df9b" stroke-width="2.2" stroke-linecap="round" fill="rgba(246, 223, 155, 0.1)">
             <path d="M54 10 H66 V48 H104 V60 H66 V128 H54 V60 H16 V48 H54 Z" />
           </g>
-          <circle cx="60" cy="54" r="4" fill="#fff2c2" opacity="0.85" />
+          <circle cx="60" cy="54" r="3.5" fill="#fff2c2" opacity="0.85" />
         </svg>
 
         <div class="featured-inner">
           <div class="featured-copy-wrap">
             <div class="copy-box">
-              <div class="headline-line1">Parroquia de</div>
-              <h2 class="headline-main">Nuestra Madre Santísima<br>de La Luz</h2>
+              <div class="headline-line1">Conoce los grupos</div>
+              <h2 class="headline-main">
+                Únete al servicio de<br><em>la parroquia</em>
+              </h2>
             </div>
-            <a href="#ubicacion" class="parish-badge">
-              <span class="badge-title">Ciudad Concordia</span>
-              <span class="badge-sub">Campeche, México</span>
+            <a href="https://madresantisimadelaluzcampeche.online/conoce_los_grupos" class="parish-badge">
+              <span class="badge-title">Ver los grupos</span>
             </a>
           </div>
 
           <div class="featured-image-slot">
             <div class="white-frame">
               <img
-                src="https://res.cloudinary.com/m2wkzk6f/image/upload/v1796573638/images.jpg"
-                alt="Nuestra Madre Santísima de La Luz"
+                src="https://res.cloudinary.com/m2wkzk6f/image/upload/v1796604278/310372rg.jpg"
+                alt="Vocación y servicio en la Parroquia Nuestra Madre Santísima de La Luz"
               />
             </div>
           </div>
@@ -909,57 +977,123 @@
     </div>
   </section>
 
-  <!-- 3. HORARIOS REALES Y UBICACIÓN -->
-  <section class="schedules-section" id="horarios">
-    <div class="section-heading">
-      <div class="section-kicker">Vida Parroquial</div>
-      <h2 class="section-title">Horarios de Celebraciones y Ubicación</h2>
+  <!-- 3. HORARIOS REDISEÑADOS (SIN ABREVIACIONES + IMAGEN MÁS GRANDE) -->
+  <section class="schedules-editorial" id="horarios">
+    <div class="schedules-editorial-inner">
+      <div>
+        <h2 class="editorial-heading">
+          Horarios de nuestra
+          <span>comunidad</span>
+        </h2>
+
+        <div class="schedule-columns">
+          <!-- Columna 1: Misas -->
+          <div class="schedule-col">
+            <h3>Misas</h3>
+            <div class="schedule-item">
+              <span class="day-label">Martes a Sábado</span>
+              <span class="time-val">7:00 PM</span>
+            </div>
+            <div class="schedule-item">
+              <span class="day-label">Domingos</span>
+              <span class="time-val">10:00 AM (Infantil)<br>12:00 PM (Solemne)<br>7:00 PM (Juvenil)</span>
+            </div>
+          </div>
+
+          <!-- Columna 2: Oficina -->
+          <div class="schedule-col">
+            <h3>Oficina</h3>
+            <div class="schedule-item">
+              <span class="day-label">Lunes a Viernes</span>
+              <span class="time-val">10:00 AM – 1:00 PM<br>5:00 PM – 8:00 PM</span>
+            </div>
+            <div class="schedule-item">
+              <span class="day-label">Sábado</span>
+              <span class="time-val">3:00 PM – 6:00 PM</span>
+            </div>
+            <div class="schedule-item">
+              <span class="day-label">Domingo</span>
+              <span class="time-val">8:30 AM – 12:30 PM</span>
+            </div>
+          </div>
+
+          <!-- Columna 3: Hora Santa, Rosario y Confesiones -->
+          <div class="schedule-col schedule-col-stack">
+            <div class="schedule-block">
+              <h3>Hora Santa</h3>
+              <div class="schedule-item">
+                <span class="day-label">Jueves</span>
+                <span class="time-val">6:00 PM</span>
+              </div>
+            </div>
+
+            <div class="schedule-block">
+              <h3>Rosario</h3>
+              <div class="schedule-item">
+                <span class="day-label">Martes, Miércoles, Viernes y Sábado</span>
+                <span class="time-val">6:00 PM</span>
+              </div>
+            </div>
+
+            <div class="schedule-block">
+              <h3>Confesiones</h3>
+              <div class="schedule-item">
+                <span class="day-label">Martes a Viernes</span>
+                <span class="time-val">6:00 – 6:50 PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="parish-priest-note">
+          Párroco: Marcos Adrián Rosado Yah
+        </p>
+      </div>
+
+      <div class="guadalupe-figure">
+        <img
+          src="https://res.cloudinary.com/m2wkzk6f/image/upload/v1797485283/472121730_10163348434161535_3404931389353280054_n_1.png"
+          alt="Nuestra Madre Santísima de La Luz"
+        />
+      </div>
     </div>
+  </section>
 
-    <div class="schedules-grid">
-      <div class="info-card">
-        <div>
-          <h3>Horarios de Misa</h3>
-          <div class="schedule-row"><span>Martes a Sábado</span><strong>7:00 PM</strong></div>
-          <div class="schedule-row"><span>Domingo (Infantil)</span><strong>10:00 AM</strong></div>
-          <div class="schedule-row"><span>Domingo (Solemne)</span><strong>12:00 PM</strong></div>
-          <div class="schedule-row"><span>Domingo (Juvenil)</span><strong>7:00 PM</strong></div>
-        </div>
-        <div class="schedule-note">Párroco: P. Marcos Adrián Rosado Yah</div>
-      </div>
-
-      <div class="info-card">
-        <div>
-          <h3>Oración y Confesiones</h3>
-          <div class="schedule-row"><span>Rosario (Mar, Mié, Vie y Sáb)</span><strong>6:00 PM</strong></div>
-          <div class="schedule-row"><span>Hora Santa (Jueves)</span><strong>6:00 PM</strong></div>
-          <div class="schedule-row"><span>Confesiones (Mar a Vie)</span><strong>6:00 – 6:50 PM</strong></div>
-        </div>
-        <div class="schedule-note">Lunes sin celebraciones litúrgicas ordinarias.</div>
-      </div>
-
-      <div class="info-card" id="ubicacion">
-        <div>
-          <h3>Dónde está la iglesia</h3>
-          <p style="font-size: 14.5px; color: var(--text-muted); line-height: 1.6;">
-            Ciudad Concordia, San Francisco de Campeche, Campeche, México.
-          </p>
-        </div>
+  <!-- 4. UBICACIÓN CON VISUALIZADOR DE GOOGLE MAPS -->
+  <section class="location-section" id="ubicacion">
+    <div class="location-card">
+      <div class="location-info">
+        <h2 class="location-title">Cómo llegar a la parroquia</h2>
+        <p class="location-address">
+          Calle Eduardo Mena s/n<br>
+          Ciudad Concordia<br>
+          San Francisco de Campeche, Campeche
+        </p>
         <a
           class="map-btn"
-          href="https://www.google.com/maps/search/?api=1&query=Parroquia+Nuestra+Madre+Santisima+de+la+Luz+Concordia+Campeche"
+          href="https://maps.app.goo.gl/VvJCJFsar4197Rh58"
           target="_blank"
           rel="noopener">
           Abrir en Google Maps
         </a>
       </div>
+
+      <div class="location-map-wrap">
+        <iframe
+          title="Ubicación de la Parroquia de Nuestra Madre Santísima de La Luz"
+          src="https://maps.google.com/maps?q=Calle+Eduardo+Mena+Ciudad+Concordia+San+Francisco+de+Campeche+Campeche&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen>
+        </iframe>
+      </div>
     </div>
   </section>
 
-  <!-- 4. FOOTER -->
+  <!-- 5. FOOTER -->
   <footer class="site-footer" id="advocacion">
     <strong>Parroquia de Nuestra Madre Santísima de La Luz</strong>
-    <span>Cd. Concordia, San Francisco de Campeche · P. Marcos Adrián Rosado Yah, Párroco</span>
+    <span>Cd. Concordia, San Francisco de Campeche · Párroco: Marcos Adrián Rosado Yah</span>
   </footer>
 
   <script>
@@ -974,7 +1108,6 @@
       navToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
     });
 
-    // Cerrar el menú móvil al tocar cualquier enlace
     mobileDrawer.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         mobileDrawer.classList.remove('is-open');
