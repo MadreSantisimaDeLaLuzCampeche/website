@@ -34,6 +34,10 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Utilidades de visibilidad Escritorio / Móvil */
+    .img-mobile-only { display: none !important; }
+    .img-desktop-only { display: block !important; }
+
     /* =========================================================
        1. NAVBAR MINIMALISTA (ESCRITORIO: SOLO LOGO + ENLACES)
        ========================================================= */
@@ -731,6 +735,9 @@
        7. VERSIÓN MOBILE (PANTALLA COMPLETA SIN SCROLL + MENÚ SÁNDWICH)
        ========================================================= */
     @media (max-width: 740px) {
+      .img-desktop-only { display: none !important; }
+      .img-mobile-only { display: block !important; }
+
       .main-navbar {
         height: 68px;
         padding: 10px 5vw;
@@ -762,43 +769,39 @@
         justify-content: center;
       }
 
+      /* Hero 1 Mobile: foto de la iglesia fundida con el fondo azul (sin marco blanco) */
       .hero-inner {
         height: 100%;
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        gap: 18px;
+        gap: 16px;
       }
 
-     .hero-arch-card {
-      width: 100%;
-      max-width: 340px;
-      padding: 0;
-      background: transparent;
-      border: none;
-      box-shadow: none;
-    }
+      .hero-arch-card {
+        width: 100%;
+        max-width: 340px;
+        padding: 0;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+      }
 
       .hero-arch-inner {
-          border-radius: 18px;
-          aspect-ratio: 4 / 3;
-          -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-        }
-
-      .hero-arch-inner img.img-mobile-only {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          object-position: center 55%;
-          filter: brightness(0.92) contrast(1.06);
+        border-radius: 18px;
+        aspect-ratio: 4 / 3;
+        background-color: transparent;
+        -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
       }
 
-      .hero-arch-inner img {
-        max-height: 31svh;
-        width: auto;
-        margin: 0 auto;
+      .hero-arch-inner img.img-mobile-only {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 55%;
+        filter: brightness(0.92) contrast(1.06);
       }
 
       .hero-title { font-size: clamp(1.75rem, 6.8vw, 2.25rem); margin-bottom: 12px; }
@@ -810,6 +813,7 @@
         padding: 11px 20px;
       }
 
+      /* Hero 2 Mobile: imagen de la Virgen en marco blanco */
       .hero-slide-featured { padding: 0; }
 
       .featured-inner {
@@ -851,7 +855,10 @@
 
       .schedules-editorial { padding: 52px 6vw; }
       .parish-priest-note { font-size: 15.5px; }
-      .parish-photo-frame { max-width: 340px; padding: 9px; }
+
+      /* En Mobile se oculta la foto de la iglesia en la sección de Horarios */
+      .parish-photo-wrap { display: none; }
+
       .location-map-wrap { height: 280px; }
     }
   </style>
@@ -871,7 +878,6 @@
     <nav class="nav-menu" aria-label="Menú principal">
       <a href="#horarios">Horarios</a>
       <a href="https://madresantisimadelaluzcampeche.online/conoce_los_grupos">Grupos Parroquiales</a>
-      <a href="#ubicacion">Ubicación</a>
       <a
         href="https://www.facebook.com/madre.santisima.de.la.luz.campeche"
         target="_blank"
@@ -902,7 +908,6 @@
   <nav class="mobile-drawer" id="mobileDrawer" aria-label="Menú móvil">
     <a href="#horarios">Horarios</a>
     <a href="https://madresantisimadelaluzcampeche.online/conoce_los_grupos">Grupos Parroquiales</a>
-    <a href="#ubicacion">Ubicación</a>
     <a
       href="https://www.facebook.com/madre.santisima.de.la.luz.campeche"
       target="_blank"
@@ -918,14 +923,20 @@
   <section class="hero-slider" id="heroSlider" aria-label="Portada principal">
     <div class="slides-track" id="slidesTrack">
 
-      <!-- SLIDE 1: NUESTRA MADRE SANTÍSIMA DE LA LUZ -->
+      <!-- SLIDE 1: Escritorio = Virgen en cúpula | Mobile = Iglesia fundida con el fondo -->
       <div class="hero-slide">
         <div class="hero-inner">
           <div class="hero-arch-card">
             <div class="hero-arch-inner">
               <img
+                class="img-desktop-only"
                 src="https://res.cloudinary.com/m2wkzk6f/image/upload/v1796573638/images.jpg"
                 alt="Nuestra Madre Santísima de La Luz"
+              />
+              <img
+                class="img-mobile-only"
+                src="https://res.cloudinary.com/m2wkzk6f/image/upload/v1797316600/499233729_4043517135896617_2676625894680889157_n.webp"
+                alt="Parroquia de Nuestra Madre Santísima de La Luz en Ciudad Concordia, Campeche"
               />
             </div>
           </div>
@@ -943,7 +954,7 @@
         </div>
       </div>
 
-      <!-- SLIDE 2: CONOCE LOS GRUPOS -->
+      <!-- SLIDE 2: Escritorio = Servicio | Mobile = Virgen -->
       <div class="hero-slide hero-slide-featured" id="grupos">
         <svg class="sparkles-layer" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice">
           <defs>
@@ -984,8 +995,14 @@
           <div class="featured-image-slot">
             <div class="white-frame">
               <img
+                class="img-desktop-only"
                 src="https://res.cloudinary.com/m2wkzk6f/image/upload/v1796604278/310372rg.jpg"
                 alt="Vocación y servicio en la Parroquia Nuestra Madre Santísima de La Luz"
+              />
+              <img
+                class="img-mobile-only"
+                src="https://res.cloudinary.com/m2wkzk6f/image/upload/v1796573638/images.jpg"
+                alt="Nuestra Madre Santísima de La Luz"
               />
             </div>
           </div>
@@ -1013,7 +1030,7 @@
     </div>
   </section>
 
-  <!-- 3. HORARIOS REDISEÑADOS (SIN ABREVIACIONES + FOTO DE LA PARROQUIA EN MARCO) -->
+  <!-- 3. HORARIOS REDISEÑADOS (FOTO OCULTA EN MOBILE) -->
   <section class="schedules-editorial" id="horarios">
     <div class="schedules-editorial-inner">
       <div>
@@ -1105,13 +1122,12 @@
       <div class="location-info">
         <h2 class="location-title">Cómo llegar a la parroquia</h2>
         <p class="location-address">
-          Calle Eduardo Mena s/n<br>
-          Ciudad Concordia<br>
-          San Francisco de Campeche, Campeche
+          Eduardo Mena, Cd Concordia,<br>
+          24085 San Francisco de Campeche, Camp.
         </p>
         <a
           class="map-btn"
-          href="https://maps.app.goo.gl/VvJCJFsar4197Rh58"
+          href="https://maps.app.goo.gl/rmcjMXEVa8kdyPrF6"
           target="_blank"
           rel="noopener">
           Abrir en Google Maps
@@ -1121,7 +1137,7 @@
       <div class="location-map-wrap">
         <iframe
           title="Ubicación de la Parroquia de Nuestra Madre Santísima de La Luz"
-          src="https://maps.google.com/maps?q=Calle+Eduardo+Mena+Ciudad+Concordia+San+Francisco+de+Campeche+Campeche&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          src="https://maps.google.com/maps?q=Eduardo+Mena,+Cd+Concordia,+24085+San+Francisco+de+Campeche,+Camp.&t=&z=16&ie=UTF8&iwloc=&output=embed"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
           allowfullscreen>
