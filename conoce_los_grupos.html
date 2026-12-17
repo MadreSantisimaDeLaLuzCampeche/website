@@ -20,51 +20,200 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       min-height: 100svh;
-      background:
-        radial-gradient(circle at 20% 25%, rgba(44, 102, 184, 0.45) 0%, rgba(11, 32, 63, 0) 50%),
-        radial-gradient(circle at 80% 75%, rgba(234, 179, 8, 0.14) 0%, rgba(11, 32, 63, 0) 48%),
-        linear-gradient(135deg, #091930 0%, #12315e 52%, #0b203f 100%);
+      display: flex;
+      flex-direction: column;
+      background-color: var(--brand-blue-dark);
       color: #ffffff;
       font-family: var(--font-sans);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 28px 20px;
       -webkit-font-smoothing: antialiased;
     }
 
-    .construction-card {
-      width: 100%;
-      max-width: 620px;
-      border: 1.5px solid rgba(232, 195, 106, 0.45);
-      border-radius: 26px;
-      background: rgba(11, 32, 63, 0.42);
-      backdrop-filter: blur(8px);
-      padding: 48px 36px;
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    /* =========================================================
+       1. NAVBAR MINIMALISTA (SOLO LOGO + ENLACES / SÁNDWICH MÓVIL)
+       ========================================================= */
+    .main-navbar {
+      background-color: var(--brand-blue);
+      color: #ffffff;
+      padding: 12px 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 20px rgba(16, 42, 80, 0.16);
+      height: 78px;
     }
 
-    .logo-wrap {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 24px;
-      border-radius: 50%;
-      background-color: #ffffff;
-      padding: 3px;
-      border: 2px solid var(--brand-gold-soft);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      transition: transform 0.2s ease;
     }
+    .nav-brand:hover { transform: scale(1.04); }
 
-    .logo-wrap img {
-      width: 100%;
-      height: 100%;
+    .nav-logo {
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       object-fit: cover;
+      background-color: #ffffff;
+      padding: 1px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
       display: block;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-menu a {
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .nav-menu a:hover { color: #fde047; }
+
+    .nav-fb-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background-color: rgba(255, 255, 255, 0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff !important;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+    .nav-fb-icon:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-color: #ffffff;
+    }
+
+    /* Botón hamburguesa (oculto en escritorio) */
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background-color: #ffffff;
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+    .nav-toggle.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.is-open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Menú desplegable móvil */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      background-color: var(--brand-blue-dark);
+      border-bottom: 1px solid rgba(234, 179, 8, 0.28);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      z-index: 49;
+      flex-direction: column;
+      padding: 12px 6vw 22px;
+      gap: 4px;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .mobile-drawer.is-open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .mobile-drawer a {
+      color: rgba(255, 255, 255, 0.94);
+      text-decoration: none;
+      font-size: 15.5px;
+      font-weight: 500;
+      padding: 13px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .mobile-drawer a:last-child {
+      border-bottom: none;
+      color: var(--brand-gold-light);
+      font-weight: 600;
+      justify-content: flex-start;
+      gap: 10px;
+      padding-top: 16px;
+    }
+
+    /* =========================================================
+       2. SECCIÓN PRINCIPAL CON FOTO DE LA PARROQUIA DE FONDO
+       ========================================================= */
+    .construction-hero {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      overflow: hidden;
+      background: url('https://res.cloudinary.com/m2wkzk6f/image/upload/v1797316600/499233729_4043517135896617_2676625894680889157_n.webp') center 60% / cover no-repeat;
+    }
+
+    /* Velo azul mariano sobre la foto para contraste limpio */
+    .construction-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(9, 25, 48, 0.78) 0%,
+        rgba(16, 42, 80, 0.72) 50%,
+        rgba(9, 25, 48, 0.88) 100%
+      );
+      z-index: 1;
+    }
+
+    .construction-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 620px;
+      border: 1.5px solid rgba(232, 195, 106, 0.5);
+      border-radius: 26px;
+      background: rgba(11, 32, 63, 0.58);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 48px 36px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
     .kicker {
@@ -78,7 +227,7 @@
 
     h1 {
       font-family: var(--font-serif);
-      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
       font-weight: 700;
       line-height: 1.08;
       margin-bottom: 16px;
@@ -101,7 +250,7 @@
     p {
       font-size: 15.5px;
       line-height: 1.65;
-      color: rgba(255, 255, 255, 0.86);
+      color: rgba(255, 255, 255, 0.9);
       max-width: 460px;
       margin: 0 auto 30px;
     }
@@ -123,14 +272,13 @@
       border-radius: 999px;
       transition: transform 0.15s, background-color 0.15s;
     }
-
     .btn-gold:hover {
       background-color: #facc15;
       transform: translateY(-1px);
     }
 
     .btn-outline {
-      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
       color: #ffffff;
       text-decoration: none;
       font-size: 14px;
@@ -139,25 +287,32 @@
       border-radius: 999px;
       transition: background-color 0.15s, border-color 0.15s;
     }
-
     .btn-outline:hover {
-      background-color: rgba(255, 255, 255, 0.12);
+      background-color: rgba(255, 255, 255, 0.14);
       border-color: #ffffff;
     }
 
     .footer-note {
-      margin-top: 32px;
+      margin-top: 30px;
       font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.62);
+      color: rgba(255, 255, 255, 0.72);
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 740px) {
+      .main-navbar {
+        height: 68px;
+        padding: 10px 5vw;
+      }
+      .nav-logo {
+        width: 46px;
+        height: 46px;
+      }
+      .nav-menu { display: none; }
+      .nav-toggle { display: inline-flex; }
+      .mobile-drawer { display: flex; }
+
       .construction-card {
         padding: 36px 22px;
-      }
-      .logo-wrap {
-        width: 82px;
-        height: 82px;
       }
       p {
         font-size: 14.5px;
@@ -167,40 +322,112 @@
 </head>
 <body>
 
-  <main class="construction-card">
-    <div class="logo-wrap">
+  <!-- 1. NAVBAR MINIMALISTA -->
+  <header class="main-navbar">
+    <a href="/" class="nav-brand" aria-label="Inicio — Parroquia Nuestra Madre Santísima de La Luz">
       <img
-        src="https://res.cloudinary.com/m2wkzk6f/image/upload/w_160,h_160,c_fill,q_auto,f_png/v1797398345/465559997_3870772546504411_7376030489012002117_n_1.png"
+        class="nav-logo"
+        src="https://res.cloudinary.com/m2wkzk6f/image/upload/w_128,h_128,c_fill,q_auto,f_png/v1797398345/465559997_3870772546504411_7376030489012002117_n_1.png"
         alt="Escudo Parroquia Nuestra Madre Santísima de La Luz"
       />
-    </div>
+    </a>
 
-    <div class="kicker">Parroquia · Ciudad Concordia, Campeche</div>
-    <h1>
-      Esta sección se está
-      <em>construyendo</em>
-    </h1>
-    <div class="divider" aria-hidden="true"></div>
-
-    <p>
-      Estamos preparando este espacio para servir mejor a nuestra comunidad. Muy pronto podrás consultar toda la información aquí.
-    </p>
-
-    <div class="actions">
-      <a href="/" class="btn-gold">Volver al inicio</a>
+    <nav class="nav-menu" aria-label="Menú principal">
+      <a href="/#horarios">Horarios</a>
+      <a href="https://madresantisimadelaluzcampeche.online/conoce_los_grupos">Grupos Parroquiales</a>
+      <a href="/#ubicacion">Ubicación</a>
       <a
         href="https://www.facebook.com/madre.santisima.de.la.luz.campeche"
         target="_blank"
         rel="noopener"
-        class="btn-outline">
-        Visitar Facebook
+        class="nav-fb-icon"
+        aria-label="Facebook Oficial"
+        title="Facebook Oficial">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+        </svg>
       </a>
-    </div>
+    </nav>
 
-    <div class="footer-note">
-      Nuestra Madre Santísima de La Luz · Párroco: Marcos Adrián Rosado Yah
-    </div>
+    <button
+      type="button"
+      class="nav-toggle"
+      id="navToggle"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="mobileDrawer">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Menú desplegable móvil -->
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Menú móvil">
+    <a href="/#horarios">Horarios</a>
+    <a href="https://madresantisimadelaluzcampeche.online/conoce_los_grupos">Grupos Parroquiales</a>
+    <a href="/#ubicacion">Ubicación</a>
+    <a
+      href="https://www.facebook.com/madre.santisima.de.la.luz.campeche"
+      target="_blank"
+      rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+      </svg>
+      Facebook Oficial
+    </a>
+  </nav>
+
+  <!-- 2. CONTENIDO PRINCIPAL CON FOTO DE LA PARROQUIA DE FONDO -->
+  <main class="construction-hero">
+    <section class="construction-card">
+      <div class="kicker">Parroquia · Ciudad Concordia, Campeche</div>
+      <h1>
+        Esta sección se está
+        <em>construyendo</em>
+      </h1>
+      <div class="divider" aria-hidden="true"></div>
+
+      <p>
+        Estamos preparando este espacio para servir mejor a nuestra comunidad. Muy pronto podrás consultar toda la información aquí.
+      </p>
+
+      <div class="actions">
+        <a href="/" class="btn-gold">Volver al inicio</a>
+        <a
+          href="https://www.facebook.com/madre.santisima.de.la.luz.campeche"
+          target="_blank"
+          rel="noopener"
+          class="btn-outline">
+          Visitar Facebook
+        </a>
+      </div>
+
+      <div class="footer-note">
+        Nuestra Madre Santísima de La Luz · Párroco: Marcos Adrián Rosado Yah
+      </div>
+    </section>
   </main>
 
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = mobileDrawer.classList.toggle('is-open');
+      navToggle.classList.toggle('is-open', isOpen);
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+      navToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+    });
+
+    mobileDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('is-open');
+        navToggle.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.setAttribute('aria-label', 'Abrir menú');
+      });
+    });
+  </script>
 </body>
 </html>
