@@ -479,7 +479,7 @@
     .slider-dot.is-active { width: 44px; background-color: var(--brand-gold); }
 
     /* =========================================================
-       3. SECCIÓN REDISEÑADA: HORARIOS + IMAGEN MÁS GRANDE
+       3. SECCIÓN REDISEÑADA: HORARIOS + FOTO PARROQUIA EN MARCO
        ========================================================= */
     .schedules-editorial {
       background:
@@ -572,18 +572,36 @@
       padding-left: 14px;
     }
 
-    .guadalupe-figure {
+    /* Marco elegante para la fotografía de la parroquia */
+    .parish-photo-wrap {
       display: flex;
       justify-content: center;
       align-items: center;
     }
 
-    .guadalupe-figure img {
+    .parish-photo-frame {
       width: 100%;
-      max-width: 430px;
-      height: auto;
+      max-width: 440px;
+      background-color: #ffffff;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(232, 195, 106, 0.65);
+      box-shadow: 0 20px 44px rgba(16, 42, 80, 0.16);
+    }
+
+    .parish-photo-inner {
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: #f4efe8;
+      aspect-ratio: 4 / 3;
+    }
+
+    .parish-photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 60%;
       display: block;
-      filter: drop-shadow(0 20px 34px rgba(16, 42, 80, 0.16));
     }
 
     /* =========================================================
@@ -815,7 +833,7 @@
 
       .schedules-editorial { padding: 52px 6vw; }
       .parish-priest-note { font-size: 15.5px; }
-      .guadalupe-figure img { max-width: 300px; }
+      .parish-photo-frame { max-width: 340px; padding: 9px; }
       .location-map-wrap { height: 280px; }
     }
   </style>
@@ -977,7 +995,7 @@
     </div>
   </section>
 
-  <!-- 3. HORARIOS REDISEÑADOS (SIN ABREVIACIONES + IMAGEN MÁS GRANDE) -->
+  <!-- 3. HORARIOS REDISEÑADOS (SIN ABREVIACIONES + FOTO DE LA PARROQUIA EN MARCO) -->
   <section class="schedules-editorial" id="horarios">
     <div class="schedules-editorial-inner">
       <div>
@@ -1050,11 +1068,15 @@
         </p>
       </div>
 
-      <div class="guadalupe-figure">
-        <img
-          src="https://res.cloudinary.com/m2wkzk6f/image/upload/v1797485283/472121730_10163348434161535_3404931389353280054_n_1.png"
-          alt="Nuestra Madre Santísima de La Luz"
-        />
+      <div class="parish-photo-wrap">
+        <div class="parish-photo-frame">
+          <div class="parish-photo-inner">
+            <img
+              src="https://res.cloudinary.com/m2wkzk6f/image/upload/v1797316600/499233729_4043517135896617_2676625894680889157_n.webp"
+              alt="Parroquia de Nuestra Madre Santísima de La Luz en Ciudad Concordia, Campeche"
+            />
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1063,7 +1085,7 @@
   <section class="location-section" id="ubicacion">
     <div class="location-card">
       <div class="location-info">
-        <h2 class="location-title">Ubicación de la Parroquia</h2>
+        <h2 class="location-title">Cómo llegar a la parroquia</h2>
         <p class="location-address">
           Calle Eduardo Mena s/n<br>
           Ciudad Concordia<br>
