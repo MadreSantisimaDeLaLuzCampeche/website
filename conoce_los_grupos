@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sitio en construcción — Parroquia de Nuestra Madre Santísima de La Luz</title>
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/m2wkzk6f/image/upload/w_64,h_64,c_fill,q_auto,f_png/v1797398345/465559997_3870772546504411_7376030489012002117_n_1.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-blue: #163a6c;
+      --brand-blue-dark: #0b203f;
+      --brand-gold: #eab308;
+      --brand-gold-soft: #e8c36a;
+      --brand-gold-light: #f6df9b;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100svh;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(44, 102, 184, 0.45) 0%, rgba(11, 32, 63, 0) 50%),
+        radial-gradient(circle at 80% 75%, rgba(234, 179, 8, 0.14) 0%, rgba(11, 32, 63, 0) 48%),
+        linear-gradient(135deg, #091930 0%, #12315e 52%, #0b203f 100%);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .construction-card {
+      width: 100%;
+      max-width: 620px;
+      border: 1.5px solid rgba(232, 195, 106, 0.45);
+      border-radius: 26px;
+      background: rgba(11, 32, 63, 0.42);
+      backdrop-filter: blur(8px);
+      padding: 48px 36px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    .logo-wrap {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      padding: 3px;
+      border: 2px solid var(--brand-gold-soft);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brand-gold-light);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.08;
+      margin-bottom: 16px;
+    }
+
+    h1 em {
+      display: block;
+      font-style: italic;
+      color: var(--brand-gold-light);
+      font-weight: 600;
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      margin: 0 auto 20px;
+      background: linear-gradient(90deg, transparent, var(--brand-gold), transparent);
+    }
+
+    p {
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 460px;
+      margin: 0 auto 30px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-gold {
+      background-color: var(--brand-gold);
+      color: #181305;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 999px;
+      transition: transform 0.15s, background-color 0.15s;
+    }
+
+    .btn-gold:hover {
+      background-color: #facc15;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 999px;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      border-color: #ffffff;
+    }
+
+    .footer-note {
+      margin-top: 32px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    @media (max-width: 520px) {
+      .construction-card {
+        padding: 36px 22px;
+      }
+      .logo-wrap {
+        width: 82px;
+        height: 82px;
+      }
+      p {
+        font-size: 14.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="construction-card">
+    <div class="logo-wrap">
+      <img
+        src="https://res.cloudinary.com/m2wkzk6f/image/upload/w_160,h_160,c_fill,q_auto,f_png/v1797398345/465559997_3870772546504411_7376030489012002117_n_1.png"
+        alt="Escudo Parroquia Nuestra Madre Santísima de La Luz"
+      />
+    </div>
+
+    <div class="kicker">Parroquia · Ciudad Concordia, Campeche</div>
+    <h1>
+      Esta sección se está
+      <em>construyendo</em>
+    </h1>
+    <div class="divider" aria-hidden="true"></div>
+
+    <p>
+      Estamos preparando este espacio para servir mejor a nuestra comunidad. Muy pronto podrás consultar toda la información aquí.
+    </p>
+
+    <div class="actions">
+      <a href="/" class="btn-gold">Volver al inicio</a>
+      <a
+        href="https://www.facebook.com/madre.santisima.de.la.luz.campeche"
+        target="_blank"
+        rel="noopener"
+        class="btn-outline">
+        Visitar Facebook
+      </a>
+    </div>
+
+    <div class="footer-note">
+      Nuestra Madre Santísima de La Luz · Párroco: Marcos Adrián Rosado Yah
+    </div>
+  </main>
+
+</body>
+</html>
