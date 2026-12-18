@@ -610,14 +610,14 @@
     }
 
     /* =========================================================
-       4. SECCIÓN DE UBICACIÓN CON GOOGLE MAPS (SIN TARJETA FLOTANTE)
+       4. SECCIÓN DE UBICACIÓN CON GOOGLE MAPS (COORDENADAS EXACTAS)
        ========================================================= */
     .location-section {
       max-width: 1180px;
       margin: 64px auto 72px;
       padding: 0 5vw;
     }
-
+    
     .location-card {
       background-color: #ffffff;
       border: 1px solid var(--border-soft);
@@ -629,7 +629,7 @@
     }
 
     .location-info {
-      padding: 38px 34px;
+      padding: 40px 36px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -638,20 +638,35 @@
 
     .location-title {
       font-family: var(--font-serif);
-      font-size: clamp(1.9rem, 2.8vw, 2.5rem);
+      font-size: clamp(2rem, 3vw, 2.65rem);
       font-weight: 700;
       color: var(--brand-blue-dark);
-      line-height: 1.12;
-      margin-bottom: 14px;
+      line-height: 1.06;
+      margin-bottom: 10px;
+    }
+
+    .location-title span {
+      display: block;
+      font-style: italic;
+      color: #a67c2e;
+    }
+
+    .location-subtitle {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--brand-brown);
+      margin-bottom: 16px;
+      padding-left: 12px;
+      border-left: 3px solid var(--brand-gold);
     }
 
     .location-address {
-      font-size: 15px;
+      font-size: 14.5px;
       color: var(--text-muted);
-      line-height: 1.7;
+      line-height: 1.65;
       margin-bottom: 24px;
     }
-
+    
     .map-btn {
       display: inline-flex;
       align-items: center;
@@ -1144,11 +1159,17 @@
     </div>
   </section>
 
-  <!-- 4. UBICACIÓN CON VISUALIZADOR DE GOOGLE MAPS (CORREGIDO CON PLUS CODE) -->
+  <!-- 4. UBICACIÓN CON VISUALIZADOR DE GOOGLE MAPS (COORDENADAS EXACTAS) -->
   <section class="location-section" id="ubicacion">
     <div class="location-card">
       <div class="location-info">
-        <h2 class="location-title">Donde está Nuestra Madre Santísima de la Luz</h2>
+        <h2 class="location-title">
+          ¿Cómo llego
+          <span>a la parroquia?</span>
+        </h2>
+        <p class="location-subtitle">
+          Nuestra Madre Santísima de La Luz
+        </p>
         <p class="location-address">
           Eduardo Mena, Cd Concordia,<br>
           24085 San Francisco de Campeche, Camp.
@@ -1165,7 +1186,7 @@
       <div class="location-map-wrap">
         <iframe
           title="Ubicación de la Parroquia de Nuestra Madre Santísima de La Luz"
-          src="https://maps.google.com/maps?q=Nuestra+Madre+Santisima+de+la+Luz+RGM4%2BQW+San+Francisco+de+Campeche,+Campeche&t=&z=17&ie=UTF8&iwloc=&output=embed"
+          src="https://maps.google.com/maps?q=19.834492174777743,-90.49261477621643&t=&z=17&ie=UTF8&iwloc=&output=embed"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
           allowfullscreen>
