@@ -111,9 +111,15 @@
       border-color: #ffffff;
     }
 
-    /* Botón hamburguesa (oculto en escritorio) */
-    .nav-toggle {
+    /* Controles derechos solo para móvil (Facebook + Hamburguesa) */
+    .nav-mobile-actions {
       display: none;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-toggle {
+      display: inline-flex;
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.3);
       border-radius: 10px;
@@ -140,7 +146,7 @@
     .nav-toggle.is-open span:nth-child(2) { opacity: 0; }
     .nav-toggle.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-    /* Menú desplegable móvil */
+    /* Menú desplegable móvil (sin Facebook) */
     .mobile-drawer {
       display: none;
       position: fixed;
@@ -152,8 +158,8 @@
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
       z-index: 49;
       flex-direction: column;
-      padding: 12px 6vw 22px;
-      gap: 4px;
+      padding: 8px 6vw 16px;
+      gap: 2px;
       opacity: 0;
       transform: translateY(-10px);
       pointer-events: none;
@@ -171,7 +177,7 @@
       text-decoration: none;
       font-size: 15.5px;
       font-weight: 500;
-      padding: 13px 4px;
+      padding: 14px 4px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
@@ -180,11 +186,6 @@
 
     .mobile-drawer a:last-child {
       border-bottom: none;
-      color: var(--brand-gold-light);
-      font-weight: 600;
-      justify-content: flex-start;
-      gap: 10px;
-      padding-top: 16px;
     }
 
     /* =========================================================
@@ -216,7 +217,7 @@
       position: relative;
     }
 
-    /* ---------- SLIDE 1 ---------- */
+    /* ---------- SLIDE 1 (ESCRITORIO INTACTO) ---------- */
     .hero-inner {
       width: 100%;
       max-width: 1120px;
@@ -732,7 +733,7 @@
     }
 
     /* =========================================================
-       7. VERSIÓN MOBILE (PANTALLA COMPLETA SIN SCROLL + MENÚ SÁNDWICH)
+       7. VERSIÓN MOBILE (PROPUESTA 2 EN HERO 1 + ÍCONO FB EN NAVBAR)
        ========================================================= */
     @media (max-width: 740px) {
       .img-desktop-only { display: none !important; }
@@ -749,7 +750,7 @@
       }
 
       .nav-menu { display: none; }
-      .nav-toggle { display: inline-flex; }
+      .nav-mobile-actions { display: flex; }
       .mobile-drawer { display: flex; }
 
       .hero-slider {
@@ -769,51 +770,77 @@
         justify-content: center;
       }
 
-      /* Hero 1 Mobile: foto de la iglesia fundida con el fondo azul (sin marco blanco) */
-      .hero-inner {
+      /* ---------- HERO 1 MOBILE: PROPUESTA 2 (CIELO + FACHADA) ---------- */
+      .hero-slide-1 {
+        padding: 0;
+        background: url('https://res.cloudinary.com/m2wkzk6f/image/upload/v1797316600/499233729_4043517135896617_2676625894680889157_n.webp') center bottom / cover no-repeat;
+      }
+
+      .hero-slide-1::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(22, 58, 108, 0.72) 0%,
+          rgba(22, 58, 108, 0.42) 34%,
+          rgba(22, 58, 108, 0.0) 58%,
+          rgba(11, 32, 63, 0.78) 100%
+        );
+        z-index: 1;
+      }
+
+      .hero-slide-1 .hero-arch-card {
+        display: none;
+      }
+
+      .hero-slide-1 .hero-inner {
+        position: relative;
+        z-index: 2;
         height: 100%;
+        padding: 34px 6vw 56px;
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        justify-content: space-between;
         align-items: center;
-        gap: 16px;
       }
 
-      .hero-arch-card {
-        width: 100%;
-        max-width: 340px;
-        padding: 0;
-        background: transparent;
-        border: none;
-        box-shadow: none;
-      }
-
-      .hero-arch-inner {
-        border-radius: 18px;
-        aspect-ratio: 4 / 3;
-        background-color: transparent;
-        -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-        mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-      }
-
-      .hero-arch-inner img.img-mobile-only {
-        width: 100%;
+      .hero-slide-1 .hero-copy {
         height: 100%;
-        object-fit: cover;
-        object-position: center 55%;
-        filter: brightness(0.92) contrast(1.06);
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        text-align: center;
       }
 
-      .hero-title { font-size: clamp(1.75rem, 6.8vw, 2.25rem); margin-bottom: 12px; }
-      .hero-divider { margin-bottom: 16px; width: 44px; }
-      .hero-actions { gap: 10px; justify-content: center; }
+      .hero-slide-1 .hero-title {
+        font-size: clamp(2rem, 7.6vw, 2.6rem);
+        line-height: 1.05;
+        color: #ffffff;
+        text-shadow: 0 3px 14px rgba(9, 25, 48, 0.45);
+        margin-bottom: 0;
+      }
+
+      .hero-slide-1 .hero-divider {
+        margin: 12px auto auto;
+        width: 46px;
+        background: var(--brand-gold);
+      }
+
+      .hero-slide-1 .hero-actions {
+        width: 100%;
+        gap: 10px;
+        justify-content: center;
+      }
 
       .btn-gold, .btn-outline-light {
         font-size: 13px;
         padding: 11px 20px;
       }
 
-      /* Hero 2 Mobile: imagen de la Virgen en marco blanco */
+      /* ---------- HERO 2 MOBILE: IMAGEN DE LA VIRGEN EN MARCO BLANCO ---------- */
       .hero-slide-featured { padding: 0; }
 
       .featured-inner {
@@ -875,6 +902,7 @@
       />
     </a>
 
+    <!-- Menú Desktop -->
     <nav class="nav-menu" aria-label="Menú principal">
       <a href="#horarios">Horarios</a>
       <a href="https://madresantisimadelaluzcampeche.online/conoce_los_grupos">Grupos Parroquiales</a>
@@ -891,40 +919,45 @@
       </a>
     </nav>
 
-    <button
-      type="button"
-      class="nav-toggle"
-      id="navToggle"
-      aria-label="Abrir menú"
-      aria-expanded="false"
-      aria-controls="mobileDrawer">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+    <!-- Acciones Mobile: ícono Facebook + Botón hamburguesa -->
+    <div class="nav-mobile-actions">
+      <a
+        href="https://www.facebook.com/madre.santisima.de.la.luz.campeche"
+        target="_blank"
+        rel="noopener"
+        class="nav-fb-icon"
+        aria-label="Facebook Oficial"
+        title="Facebook Oficial">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+        </svg>
+      </a>
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="mobileDrawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
   </header>
 
-  <!-- Menú desplegable móvil -->
+  <!-- Menú desplegable móvil (sin Facebook) -->
   <nav class="mobile-drawer" id="mobileDrawer" aria-label="Menú móvil">
     <a href="#horarios">Horarios</a>
     <a href="https://madresantisimadelaluzcampeche.online/conoce_los_grupos">Grupos Parroquiales</a>
-    <a
-      href="https://www.facebook.com/madre.santisima.de.la.luz.campeche"
-      target="_blank"
-      rel="noopener">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
-      </svg>
-      Facebook Oficial
-    </a>
   </nav>
 
   <!-- 2. HERO SLIDER -->
   <section class="hero-slider" id="heroSlider" aria-label="Portada principal">
     <div class="slides-track" id="slidesTrack">
 
-      <!-- SLIDE 1: Escritorio = Virgen en cúpula | Mobile = Iglesia fundida con el fondo -->
-      <div class="hero-slide">
+      <!-- SLIDE 1: Escritorio = Virgen en cúpula | Mobile = Propuesta 2 (Cielo + Fachada) -->
+      <div class="hero-slide hero-slide-1">
         <div class="hero-inner">
           <div class="hero-arch-card">
             <div class="hero-arch-inner">
@@ -932,11 +965,6 @@
                 class="img-desktop-only"
                 src="https://res.cloudinary.com/m2wkzk6f/image/upload/v1796573638/images.jpg"
                 alt="Nuestra Madre Santísima de La Luz"
-              />
-              <img
-                class="img-mobile-only"
-                src="https://res.cloudinary.com/m2wkzk6f/image/upload/v1797316600/499233729_4043517135896617_2676625894680889157_n.webp"
-                alt="Parroquia de Nuestra Madre Santísima de La Luz en Ciudad Concordia, Campeche"
               />
             </div>
           </div>
@@ -1036,7 +1064,7 @@
       <div>
         <h2 class="editorial-heading">
           Horarios de nuestra
-          <span>comunidad</span>
+          <span>parroquia</span>
         </h2>
 
         <div class="schedule-columns">
@@ -1116,11 +1144,11 @@
     </div>
   </section>
 
-  <!-- 4. UBICACIÓN CON VISUALIZADOR DE GOOGLE MAPS -->
+  <!-- 4. UBICACIÓN CON VISUALIZADOR DE GOOGLE MAPS (CORREGIDO CON PLUS CODE) -->
   <section class="location-section" id="ubicacion">
     <div class="location-card">
       <div class="location-info">
-        <h2 class="location-title">Cómo llegar a la parroquia</h2>
+        <h2 class="location-title">Donde está Nuestra Madre Santísima de la Luz</h2>
         <p class="location-address">
           Eduardo Mena, Cd Concordia,<br>
           24085 San Francisco de Campeche, Camp.
@@ -1137,7 +1165,7 @@
       <div class="location-map-wrap">
         <iframe
           title="Ubicación de la Parroquia de Nuestra Madre Santísima de La Luz"
-          src="https://maps.google.com/maps?q=Eduardo+Mena,+Cd+Concordia,+24085+San+Francisco+de+Campeche,+Camp.&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          src="https://maps.google.com/maps?q=Nuestra+Madre+Santisima+de+la+Luz+RGM4%2BQW+San+Francisco+de+Campeche,+Campeche&t=&z=17&ie=UTF8&iwloc=&output=embed"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
           allowfullscreen>
