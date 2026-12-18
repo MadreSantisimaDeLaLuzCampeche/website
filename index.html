@@ -38,6 +38,12 @@
     .img-mobile-only { display: none !important; }
     .img-desktop-only { display: block !important; }
 
+    /* Para que el Navbar sticky no tape los títulos al saltar con #horarios o #ubicacion */
+    .schedules-editorial,
+    .location-section {
+      scroll-margin-top: 86px;
+    }
+
     /* =========================================================
        1. NAVBAR MINIMALISTA (ESCRITORIO: SOLO LOGO + ENLACES)
        ========================================================= */
@@ -617,7 +623,7 @@
       margin: 64px auto 72px;
       padding: 0 5vw;
     }
-    
+
     .location-card {
       background-color: #ffffff;
       border: 1px solid var(--border-soft);
@@ -666,7 +672,7 @@
       line-height: 1.65;
       margin-bottom: 24px;
     }
-    
+
     .map-btn {
       display: inline-flex;
       align-items: center;
@@ -753,6 +759,11 @@
     @media (max-width: 740px) {
       .img-desktop-only { display: none !important; }
       .img-mobile-only { display: block !important; }
+
+      .schedules-editorial,
+      .location-section {
+        scroll-margin-top: 76px;
+      }
 
       .main-navbar {
         height: 68px;
