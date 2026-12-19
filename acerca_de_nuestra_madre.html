@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestra Madre Santísima de La Luz — Historia</title>
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/m2wkzk6f/image/upload/w_64,h_64,c_fill,q_auto,f_png/v1797398345/465559997_3870772546504411_7376030489012002117_n_1.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-current: #faf8f5;
+      --ink-current: #0b203f;
+      --muted-current: #5c534b;
+      --brand-blue: #163a6c;
+      --brand-marian: #0b203f;
+      --brand-night: #061121;
+      --brand-card: #112a50;
+      --brand-gold: #eab308;
+      --brand-gold-light: #f6df9b;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-desc-title: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-current);
+      color: var(--ink-current);
+      font-family: var(--font-sans);
+      transition: background-color 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.55s ease;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body[data-theme="ivory"] {
+      --bg-current: #faf8f5;
+      --ink-current: #0b203f;
+      --muted-current: #5c534b;
+    }
+    body[data-theme="marian"] {
+      --bg-current: #0b203f;
+      --ink-current: #ffffff;
+      --muted-current: rgba(255, 255, 255, 0.8);
+    }
+    body[data-theme="night"] {
+      --bg-current: #061121;
+      --ink-current: #ffffff;
+      --muted-current: rgba(255, 255, 255, 0.82);
+    }
+
+    /* Navbar translúcido */
+    .main-navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 74px;
+      padding: 0 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 50;
+      background: rgba(22, 58, 108, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav-logo {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
+      padding: 1px;
+      display: block;
+    }
+    .nav-menu { display: flex; align-items: center; gap: 26px; }
+    .nav-menu a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-menu a:hover { color: var(--brand-gold-light); }
+
+    /* =========================================================
+       1. APERTURA — MARFIL
+       ========================================================= */
+    .opening {
+      min-height: 100svh;
+      padding: 120px 6vw 64px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 6vw;
+      align-items: center;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .opening-title {
+      font-family: var(--font-serif);
+      font-size: clamp(3.4rem, 7.2vw, 6.4rem);
+      font-weight: 700;
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+      margin-bottom: 30px;
+    }
+    .opening-title em {
+      display: block;
+      font-style: italic;
+      font-weight: 500;
+      color: #a67c2e;
+    }
+    .opening-lead {
+      font-size: clamp(1rem, 1.35vw, 1.18rem);
+      line-height: 1.75;
+      color: var(--muted-current);
+      max-width: 520px;
+      margin-bottom: 36px;
+    }
+    .scroll-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-current);
+      text-decoration: none;
+      opacity: 0.78;
+    }
+    .scroll-hint::before {
+      content: "";
+      width: 44px; height: 1px;
+      background: currentColor;
+    }
+    .opening-art { display: flex; justify-content: center; }
+    .opening-art img {
+      width: 100%; max-width: 410px;
+      height: auto; display: block;
+      filter: drop-shadow(0 30px 50px rgba(11, 32, 63, 0.22));
+    }
+
+    /* =========================================================
+       2. "¿CUÁNDO SE FESTEJA?" — AZUL MARIANO
+       ========================================================= */
+    .curiosity {
+      min-height: 92svh;
+      padding: 110px 6vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+    .curiosity-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      font-weight: 700;
+      line-height: 0.98;
+      color: var(--brand-gold-light);
+      margin-bottom: 40px;
+      letter-spacing: -0.02em;
+      max-width: 900px;
+    }
+    .curiosity-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 64px;
+      align-items: end;
+    }
+    .curiosity-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 500;
+    }
+    .curiosity-text strong {
+      color: var(--brand-gold-light);
+      font-weight: 700;
+    }
+    .curiosity-footnote {
+      margin-top: 22px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.65);
+      max-width: 520px;
+    }
+    .countdown-bare {
+      border-top: 1px solid rgba(246, 223, 155, 0.45);
+      padding-top: 24px;
+    }
+    .countdown-intro {
+      font-size: 12.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .countdown-exact-date {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+      font-weight: 700;
+      color: var(--brand-gold-light);
+      line-height: 1.1;
+      margin-bottom: 22px;
+    }
+    .countdown-phrase {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+      font-weight: 500;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+    .countdown-phrase strong {
+      color: var(--brand-gold-light);
+      font-weight: 700;
+    }
+
+    /* =========================================================
+       3. EL SIGNIFICADO DE LA IMAGEN (LIENZO COMPLETO + 6 PUNTOS)
+       ========================================================= */
+    .iconography {
+      min-height: 100svh;
+      padding: 110px 6vw;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .iconography-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 5.5vw, 4.6rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink-current);
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .iconography-title em {
+      font-style: italic;
+      font-weight: 500;
+      color: #a67c2e;
+    }
+    .iconography-sub {
+      font-size: 15.5px;
+      color: var(--muted-current);
+      max-width: 560px;
+      margin-bottom: 48px;
+    }
+
+    .iconography-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 6vw;
+      align-items: center;
+    }
+
+    .hotspot-stage {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .hotspot-stage img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      filter: drop-shadow(0 26px 46px rgba(11, 32, 63, 0.22));
+    }
+
+    .hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      background-color: var(--brand-blue);
+      color: #ffffff;
+      font-family: var(--font-desc-title);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(11, 32, 63, 0.35);
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+      z-index: 4;
+    }
+    .hotspot::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1.5px solid var(--brand-gold);
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .hotspot:hover { transform: translate(-50%, -50%) scale(1.1); }
+    .hotspot.is-active {
+      background-color: var(--brand-gold);
+      color: #181305;
+      transform: translate(-50%, -50%) scale(1.16);
+    }
+    .hotspot.is-active::after {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+
+    /* Posiciones de los 6 puntos sobre el lienzo completo */
+    .hotspot[data-spot="1"] { top: 38%; left: 42%; } /* Virgen María con túnica azul */
+    .hotspot[data-spot="2"] { top: 34%; left: 56%; } /* Niño Jesús */
+    .hotspot[data-spot="3"] { top: 64%; left: 26%; } /* El alma que la Virgen salva */
+    .hotspot[data-spot="4"] { top: 81%; left: 24%; } /* El monstruo infernal (Leviatán) */
+    .hotspot[data-spot="5"] { top: 53%; left: 74%; } /* El ángel con la canasta */
+    .hotspot[data-spot="6"] { top: 91%; left: 50%; } /* El texto inferior */
+
+    /* Lista interactiva (Desktop) — Títulos en Montserrat */
+    .icon-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid rgba(11, 32, 63, 0.14);
+    }
+    .icon-item {
+      border-bottom: 1px solid rgba(11, 32, 63, 0.14);
+      padding: 18px 8px;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 16px;
+      align-items: start;
+      transition: padding-left 0.25s ease;
+      background: transparent;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      text-align: left;
+      width: 100%;
+    }
+    .icon-item:hover { padding-left: 14px; }
+    .icon-num {
+      font-family: var(--font-desc-title);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: rgba(11, 32, 63, 0.35);
+      line-height: 1.5;
+      transition: color 0.25s ease;
+    }
+    .icon-item.is-active .icon-num { color: #a67c2e; }
+    .icon-item h3 {
+      font-family: var(--font-desc-title);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink-current);
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+    .icon-item p {
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--muted-current);
+      display: none;
+      margin-top: 6px;
+    }
+    .icon-item.is-active p { display: block; }
+
+    /* Carrusel deslizable (Opción B — solo visible en Mobile) */
+    .mobile-carousel { display: none; }
+
+    /* =========================================================
+       4. TIMELINE VERTICAL (VERSIÓN 3 — AZUL MARIANO / NOCTURNO)
+       ========================================================= */
+    .timeline-section {
+      padding: 110px 5vw 110px;
+      background: linear-gradient(180deg, var(--brand-marian) 0%, var(--brand-night) 100%);
+      color: #ffffff;
+    }
+    .tl-header {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 20px;
+    }
+    .tl-header h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+      font-weight: 700;
+      color: var(--brand-gold-light);
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+    .tl-header p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .timeline-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 56px 0 40px;
+      position: relative;
+    }
+    .timeline-wrap::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 56px;
+      bottom: 60px;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent, rgba(246, 223, 155, 0.4) 6%, rgba(246, 223, 155, 0.4) 94%, transparent);
+      transform: translateX(-50%);
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 64px;
+      align-items: center;
+      margin-bottom: 104px;
+      position: relative;
+      opacity: 0.3;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .tl-item:last-child { margin-bottom: 0; }
+    .tl-item.is-active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .tl-item::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--brand-gold);
+      border: 3px solid var(--brand-marian);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 5px rgba(234, 179, 8, 0.22);
+      z-index: 2;
+    }
+
+    .tl-item:nth-child(even) {
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+    .tl-item:nth-child(even) .tl-text { order: 2; }
+    .tl-item:nth-child(even) .tl-media { order: 1; }
+
+    .tl-item.no-image {
+      grid-template-columns: 1fr;
+      max-width: 660px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+      background: var(--brand-card);
+      border: 1px solid rgba(246, 223, 155, 0.25);
+      border-radius: 20px;
+      padding: 40px 36px;
+      z-index: 3;
+    }
+    .tl-item.no-image::after { display: none; }
+    .tl-item.no-image .tl-desc { margin: 0 auto; }
+
+    .meta-subtitle {
+      font-family: var(--font-desc-title);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brand-gold-light);
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+    .tl-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.2vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.08;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .tl-desc {
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .tl-media {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+    .tl-media img {
+      width: 100%;
+      max-height: 70svh;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+    .tl-media img:hover { transform: scale(1.02); }
+    .tl-media.is-dual img {
+      width: calc(50% - 8px);
+      max-height: 58svh;
+    }
+
+    /* Lightbox pantalla completa */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 17, 33, 0.94);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 200;
+      cursor: zoom-out;
+    }
+    .lightbox.is-open { display: flex; }
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 26px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 36px;
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       5. CIERRE: ORACIÓN — MARFIL
+       ========================================================= */
+    .prayer-finale {
+      min-height: 78svh;
+      padding: 100px 6vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .prayer-finale h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.6vw, 2.8rem);
+      color: var(--brand-blue);
+      margin-bottom: 24px;
+    }
+    .prayer-finale blockquote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.25rem, 2vw, 1.65rem);
+      line-height: 1.45;
+      color: #2c2520;
+      margin-bottom: 28px;
+    }
+    .prayer-finale blockquote p {
+      margin-bottom: 18px;
+    }
+    .prayer-finale blockquote p:last-child {
+      margin-bottom: 0;
+    }
+    .prayer-amen {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 1.9vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #a67c2e;
+    }
+    .site-footer {
+      border-top: 1px solid rgba(11, 32, 63, 0.12);
+      padding: 32px 5vw;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted-current);
+    }
+
+    /* =========================================================
+       RESPONSIVO / MOBILE
+       ========================================================= */
+    @media (max-width: 860px) {
+      .nav-menu { display: none; }
+      .opening, .curiosity-grid, .iconography-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .opening { padding-top: 104px; text-align: center; }
+      .opening-lead { margin-left: auto; margin-right: auto; }
+      .opening-art img { max-width: 280px; }
+
+      .iconography {
+        padding: 90px 5vw 72px;
+        min-height: auto;
+      }
+      .iconography-title,
+      .iconography-sub {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .iconography-sub { margin-bottom: 26px; font-size: 14.5px; }
+
+      .hotspot-stage { max-width: 300px; }
+      .hotspot { width: 28px; height: 28px; font-size: 11.5px; }
+
+      .icon-list { display: none; }
+
+      .mobile-carousel {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        padding: 8px 4px 12px;
+        margin: 0 -2vw;
+        scrollbar-width: none;
+      }
+      .mobile-carousel::-webkit-scrollbar { display: none; }
+
+      .carousel-card {
+        min-width: 86%;
+        scroll-snap-align: center;
+        background: #ffffff;
+        border: 1px solid #e2d7ca;
+        border-radius: 18px;
+        padding: 18px 20px;
+        box-shadow: 0 8px 22px rgba(11, 32, 63, 0.08);
+      }
+      .carousel-card small {
+        display: block;
+        font-family: var(--font-desc-title);
+        font-size: 10.5px;
+        font-weight: 700;
+        color: #a67c2e;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 6px;
+      }
+      .carousel-card h3 {
+        font-family: var(--font-desc-title);
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #0b203f;
+        line-height: 1.25;
+        margin-bottom: 6px;
+      }
+      .carousel-card p {
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: #5c534b;
+      }
+
+      /* Timeline en Mobile: imágenes al 100%, apiladas si son 2 */
+      .timeline-section { padding: 80px 5vw; }
+      .timeline-wrap::before { left: 16px; }
+      .tl-item,
+      .tl-item:nth-child(even) {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding-left: 34px;
+        margin-bottom: 72px;
+      }
+      .tl-item::after {
+        left: 16px;
+        top: 14px;
+        transform: translate(-50%, 0);
+      }
+      .tl-item:nth-child(even) .tl-text,
+      .tl-item:nth-child(even) .tl-media {
+        order: unset;
+      }
+      .tl-item.no-image {
+        margin-left: 34px;
+        padding: 28px 22px;
+        text-align: left;
+      }
+      .tl-media.is-dual { flex-direction: column; }
+      .tl-media.is-dual img,
+      .tl-media img {
+        width: 100%;
+        max-height: none;
+      }
+    }
+  </style>
+</head>
+<body data-theme="ivory">
+
+  <!-- NAVBAR -->
+  <header class="main-navbar">
+    <a href="/" aria-label="Inicio">
+      <img
+        class="nav-logo"
+        src="https://res.cloudinary.com/m2wkzk6f/image/upload/w_128,h_128,c_fill,q_auto,f_png/v1797398345/465559997_3870772546504411_7376030489012002117_n_1.png"
+        alt="Escudo Parroquia Nuestra Madre Santísima de La Luz"
+      />
+    </a>
+    <nav class="nav-menu">
+      <a href="/#horarios">Horarios</a>
+      <a href="https://madresantisimadelaluzcampeche.online/conoce_los_grupos">Grupos Parroquiales</a>
+      <a href="#significado">La Imagen</a>
+      <a href="#timeline">Historia</a>
+    </nav>
+  </header>
+
+  <!-- 1. APERTURA (MARFIL) -->
+  <section class="opening" data-theme-trigger="ivory">
+    <div>
+      <h1 class="opening-title">
+        Nuestra Madre Santísima
+        <em>de La Luz</em>
+      </h1>
+      <p class="opening-lead">
+        Una imagen pintada en Sicilia en 1722 que cruzó el océano por voluntad de la providencia hasta llegar a México y convertirse en la luz que hoy guía a nuestra parroquia en Ciudad Concordia.
+      </p>
+      <a href="#curiosity" class="scroll-hint">Desliza para descubrir</a>
+    </div>
+    <div class="opening-art">
+      <img
+        src="https://res.cloudinary.com/m2wkzk6f/image/upload/v1797649646/472121730_10163348434161535_3404931389353280054_n.webp"
+        alt="Nuestra Madre Santísima de La Luz"
+      />
+    </div>
+  </section>
+
+  <!-- 2. ¿CUÁNDO SE FESTEJA? (AZUL MARIANO + CÁLCULO AUTOMÁTICO) -->
+  <section class="curiosity" id="curiosity" data-theme-trigger="marian">
+    <h2 class="curiosity-title">¿Cuándo se festeja a Nuestra Madre Santísima?</h2>
+    <div class="curiosity-grid">
+      <div>
+        <p class="curiosity-text">
+          Su fiesta principal es el <strong>miércoles anterior al Domingo de Pentecostés</strong>, una fecha movible que cambia cada año según el calendario litúrgico.
+        </p>
+        <p class="curiosity-footnote">
+          Además, el <strong>2 de julio</strong> se recuerda su llegada a León, Guanajuato en 1732 tras un sorteo que tres veces eligió esa ciudad (fecha que la Diócesis de León mantiene como solemnidad desde 1972).
+        </p>
+      </div>
+
+      <div class="countdown-bare">
+        <div class="countdown-intro">La próxima celebración es el</div>
+        <div class="countdown-exact-date" id="nextFeastDate">Calculando…</div>
+        <div class="countdown-phrase" id="nextFeastCountdown"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. EL SIGNIFICADO DE LA IMAGEN (LIENZO COMPLETO + 6 PUNTOS / CARRUSEL OPCIÓN B EN MOBILE) -->
+  <section class="iconography" id="significado" data-theme-trigger="ivory">
+    <h2 class="iconography-title">El significado de <em>la imagen</em></h2>
+    <p class="iconography-sub">
+      Toca cada número sobre el lienzo o desliza las tarjetas para conocer el detalle de cada elemento de Nuestra Madre Santísima de La Luz.
+    </p>
+
+    <div class="iconography-grid">
+      <div class="hotspot-stage">
+        <img
+          src="https://res.cloudinary.com/m2wkzk6f/image/upload/v1796573638/images.jpg"
+          alt="Lienzo completo de Nuestra Madre Santísima de La Luz"
+        />
+        <button type="button" class="hotspot is-active" data-spot="1" aria-label="1. La Virgen María con túnica azul">1</button>
+        <button type="button" class="hotspot" data-spot="2" aria-label="2. El Niño Jesús">2</button>
+        <button type="button" class="hotspot" data-spot="3" aria-label="3. El alma que la Virgen salva">3</button>
+        <button type="button" class="hotspot" data-spot="4" aria-label="4. El monstruo infernal (Leviatán)">4</button>
+        <button type="button" class="hotspot" data-spot="5" aria-label="5. El ángel con la canasta de corazones">5</button>
+        <button type="button" class="hotspot" data-spot="6" aria-label="6. La inscripción inferior">6</button>
+      </div>
+
+      <!-- Lista vertical para Desktop -->
+      <div class="icon-list" role="list">
+        <button type="button" class="icon-item is-active" data-spot="1">
+          <span class="icon-num">01</span>
+          <div>
+            <h3>La Virgen María con túnica azul</h3>
+            <p>Representada de pie con túnica blanca y manto azul, simbolizando su pureza, dignidad celestial y el amparo maternal con el que protege a sus hijos.</p>
+          </div>
+        </button>
+
+        <button type="button" class="icon-item" data-spot="2">
+          <span class="icon-num">02</span>
+          <div>
+            <h3>El Niño Jesús</h3>
+            <p>En brazos de María, el Niño no permanece pasivo: se inclina con ternura hacia la canasta para tomar un corazón en llamas, recordándonos que Él es la verdadera Luz del mundo.</p>
+          </div>
+        </button>
+
+        <button type="button" class="icon-item" data-spot="3">
+          <span class="icon-num">03</span>
+          <div>
+            <h3>El alma que la Virgen salva</h3>
+            <p>Con su mano derecha, María toma firme del brazo a un alma suspendida sobre las fauces del abismo. Es uno de los rasgos más distintivos y poco comunes en el arte mariano, pues en su imagen principal muestra a la Virgen intercediendo y rescatando activamente al pecador.</p>
+          </div>
+        </button>
+
+        <button type="button" class="icon-item" data-spot="4">
+          <span class="icon-num">04</span>
+          <div>
+            <h3>El monstruo infernal (Leviatán)</h3>
+            <p>En la parte inferior aparecen las fauces abiertas del Leviatán, figura bíblica que representa el mal, el pecado y las puertas del infierno de las cuales la Virgen libra a las almas.</p>
+          </div>
+        </button>
+
+        <button type="button" class="icon-item" data-spot="5">
+          <span class="icon-num">05</span>
+          <div>
+            <h3>El ángel con la canasta de corazones en llamas</h3>
+            <p>Un ángel arrodillado presenta una canasta llena de corazones encendidos, símbolo de la caridad y del amor de los fieles que se entregan a Jesús.</p>
+          </div>
+        </button>
+
+        <button type="button" class="icon-item" data-spot="6">
+          <span class="icon-num">06</span>
+          <div>
+            <h3>La inscripción “La Madre Santissima de la Luz”</h3>
+            <p>Al pie del cuadro se lee el título original de la advocación en su grafía italiana e histórica, identificando la obra desde su origen en Palermo en 1722.</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Carrusel horizontal deslizable para Mobile (Opción B) -->
+      <div class="mobile-carousel" id="mobileCarousel" aria-label="Explicación de los puntos de la imagen">
+        <article class="carousel-card" data-spot="1">
+          <small>Punto 1 de 6</small>
+          <h3>La Virgen María con túnica azul</h3>
+          <p>Representada de pie con túnica blanca y manto azul, simbolizando su pureza, dignidad celestial y el amparo maternal con el que protege a sus hijos.</p>
+        </article>
+        <article class="carousel-card" data-spot="2">
+          <small>Punto 2 de 6</small>
+          <h3>El Niño Jesús</h3>
+          <p>En brazos de María, el Niño no permanece pasivo: se inclina con ternura hacia la canasta para tomar un corazón en llamas, recordándonos que Él es la verdadera Luz del mundo.</p>
+        </article>
+        <article class="carousel-card" data-spot="3">
+          <small>Punto 3 de 6</small>
+          <h3>El alma que la Virgen salva</h3>
+          <p>Con su mano derecha, María toma firme del brazo a un alma suspendida sobre las fauces del abismo. Es uno de los rasgos más distintivos del arte mariano, mostrándola rescatando activamente al pecador.</p>
+        </article>
+        <article class="carousel-card" data-spot="4">
+          <small>Punto 4 de 6</small>
+          <h3>El monstruo infernal (Leviatán)</h3>
+          <p>En la parte inferior aparecen las fauces abiertas del Leviatán, figura bíblica que representa el mal, el pecado y las puertas del infierno de las cuales la Virgen libra a las almas.</p>
+        </article>
+        <article class="carousel-card" data-spot="5">
+          <small>Punto 5 de 6</small>
+          <h3>El ángel con la canasta de corazones</h3>
+          <p>Un ángel arrodillado presenta una canasta llena de corazones encendidos, símbolo de la caridad y del amor de los fieles que se entregan a Jesús.</p>
+        </article>
+        <article class="carousel-card" data-spot="6">
+          <small>Punto 6 de 6</small>
+          <h3>Inscripción “La Madre Santissima de la Luz”</h3>
+          <p>Al pie del cuadro se lee el título original de la advocación en su grafía italiana e histórica, identificando la obra desde su origen en Palermo en 1722.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TIMELINE VERTICAL (VERSIÓN 3 — AZUL MARIANO / NOCTURNO) -->
+  <section class="timeline-section" id="timeline" data-theme-trigger="night">
+    <div class="tl-header">
+      <h2>Historia de una devoción</h2>
+      <p>Haz clic en cualquier imagen o portada para verla en pantalla completa.</p>
+    </div>
+    <div class="timeline-wrap" id="timelineWrap"></div>
+  </section>
+
+  <!-- Lightbox pantalla completa -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lbClose" aria-label="Cerrar">×</button>
+    <img id="lbImg" src="" alt="Imagen ampliada" />
+  </div>
+
+  <!-- 5. CIERRE: ORACIÓN (MARFIL) -->
+  <section class="prayer-finale" data-theme-trigger="ivory">
+    <h2>Oración</h2>
+    <blockquote class="prayer-text">
+      <p>“Oh, Madre Santísima de la Luz, en Ti ponemos nuestras alegrías y tristezas, nuestras esperanzas y sufrimientos.</p>
+      <p>Sé la luz que ilumine nuestras oscuridades, el consuelo en nuestros sufrimientos y la fortaleza en nuestras debilidades.</p>
+      <p>Ruega por nosotros, que somos tus hijos, para que podamos seguir el camino de la luz y la verdad que tu Hijo Jesucristo nos enseñó.”</p>
+    </blockquote>
+    <div class="prayer-amen">Amén</div>
+  </section>
+
+  <footer class="site-footer">
+    Parroquia de Nuestra Madre Santísima de La Luz · Ciudad Concordia, Campeche
+  </footer>
+
+  <script>
+    // =========================================================
+    // 1. CÁLCULO AUTOMÁTICO DEL MIÉRCOLES ANTERIOR A PENTECOSTÉS
+    // =========================================================
+    function getEasterSunday(year) {
+      const a = year % 19;
+      const b = Math.floor(year / 100);
+      const c = year % 100;
+      const d = Math.floor(b / 4);
+      const e = b % 4;
+      const f = Math.floor((b + 8) / 25);
+      const g = Math.floor((b - f + 1) / 3);
+      const h = (19 * a + b - d - g + 15) % 30;
+      const i = Math.floor(c / 4);
+      const k = c % 4;
+      const l = (32 + 2 * e + 2 * i - h - k) % 7;
+      const m = Math.floor((a + 11 * h + 22 * l) / 451);
+      const month = Math.floor((h + l - 7 * m + 114) / 31) - 1;
+      const day = ((h + l - 7 * m + 114) % 31) + 1;
+      return new Date(year, month, day);
+    }
+
+    function getPatronFeastDate(year) {
+      const easter = getEasterSunday(year);
+      const feast = new Date(easter);
+      feast.setDate(easter.getDate() + 45);
+      return feast;
+    }
+
+    function renderFeastCountdown() {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      let target = getPatronFeastDate(today.getFullYear());
+      if (target < today) {
+        target = getPatronFeastDate(today.getFullYear() + 1);
+      }
+
+      const formattedDate = target.toLocaleDateString('es-MX', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+      document.getElementById('nextFeastDate').textContent =
+        formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
+
+      const phraseEl = document.getElementById('nextFeastCountdown');
+      if (target.getTime() === today.getTime()) {
+        phraseEl.innerHTML = '<strong>¡Hoy celebramos</strong> a Nuestra Madre Santísima de La Luz!';
+        return;
+      }
+
+      let months = (target.getFullYear() - today.getFullYear()) * 12 + (target.getMonth() - today.getMonth());
+      let anchor = new Date(today.getFullYear(), today.getMonth() + months, today.getDate());
+      if (anchor > target) {
+        months -= 1;
+        anchor = new Date(today.getFullYear(), today.getMonth() + months, today.getDate());
+      }
+      const days = Math.round((target - anchor) / 86400000);
+
+      const mLabel = months === 1 ? 'mes' : 'meses';
+      const dLabel = days === 1 ? 'día' : 'días';
+
+      if (months === 0) {
+        phraseEl.innerHTML = `Faltan <strong>${days} ${dLabel}</strong>`;
+      } else if (days === 0) {
+        phraseEl.innerHTML = `Faltan <strong>${months} ${mLabel}</strong>`;
+      } else {
+        phraseEl.innerHTML = `Faltan <strong>${months} ${mLabel}</strong> y <strong>${days} ${dLabel}</strong>`;
+      }
+    }
+    renderFeastCountdown();
+
+    // =========================================================
+    // 2. PUNTOS INTERACTIVOS (DESKTOP) + CARRUSEL OPCIÓN B (MOBILE)
+    // =========================================================
+    const hotspots = document.querySelectorAll('.hotspot');
+    const iconItems = document.querySelectorAll('.icon-item');
+    const carousel = document.getElementById('mobileCarousel');
+    const carouselCards = carousel.querySelectorAll('.carousel-card');
+
+    function activateSpot(spotId, scrollCarousel = false) {
+      hotspots.forEach(h => h.classList.toggle('is-active', h.dataset.spot === spotId));
+      iconItems.forEach(item => item.classList.toggle('is-active', item.dataset.spot === spotId));
+
+      if (scrollCarousel && window.innerWidth <= 860) {
+        const targetCard = carousel.querySelector(`.carousel-card[data-spot="${spotId}"]`);
+        if (targetCard) {
+          targetCard.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      }
+    }
+
+    hotspots.forEach(h => {
+      h.addEventListener('click', () => activateSpot(h.dataset.spot, true));
+    });
+    iconItems.forEach(item => {
+      item.addEventListener('click', () => activateSpot(item.dataset.spot, false));
+    });
+
+    const carouselObserver = new IntersectionObserver((entries) => {
+      if (window.innerWidth > 860) return;
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.dataset.spot;
+          hotspots.forEach(h => h.classList.toggle('is-active', h.dataset.spot === id));
+        }
+      });
+    }, { root: carousel, threshold: 0.65 });
+
+    carouselCards.forEach(card => carouselObserver.observe(card));
+
+    // =========================================================
+    // 3. CAMBIO DE COLOR DE TODA LA PÁGINA
+    // =========================================================
+    const themeTriggers = document.querySelectorAll('[data-theme-trigger]');
+    const themeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          document.body.setAttribute('data-theme', entry.target.dataset.themeTrigger);
+        }
+      });
+    }, {
+      rootMargin: '-38% 0px -38% 0px',
+      threshold: 0
+    });
+    themeTriggers.forEach(el => themeObserver.observe(el));
+
+    // =========================================================
+    // 4. TIMELINE VERTICAL (VERSIÓN 3) + LIGHTBOX
+    // =========================================================
+    const chapters = [
+      {
+        title: "La revelación y el encargo de la pintura",
+        meta: "1722 · Palermo, Sicilia",
+        desc: "El sacerdote jesuita José María Genovesi mandó pintar el lienzo en Palermo siguiendo la descripción de una mujer piadosa (pia donna) que tuvo la visión. Tras un primer intento fallido del pintor, la obra se corrigió bajo su guía hasta nacer la composición que hoy conocemos.",
+        imgs: [
+          "https://res.cloudinary.com/m2wkzk6f/image/upload/v1797656665/08_h-art_n03_art1.webp",
+          "https://res.cloudinary.com/m2wkzk6f/image/upload/v1797656664/09_h-art_n03_art1.webp"
+        ]
+      },
+      {
+        title: "Llegada de los Jesuitas al Bajío",
+        meta: "1731 · Guanajuato",
+        desc: "En 1731 la Compañía de Jesús fundó su hospicio en León, Guanajuato, preparando el terreno espiritual que un año después recibiría la devoción mariana llegada desde Sicilia.",
+        imgs: [
+          "https://res.cloudinary.com/m2wkzk6f/image/upload/v1797656831/Franciscan_missionaries_in_California.jpg",
+          "https://res.cloudinary.com/m2wkzk6f/image/upload/v1797656833/Nebel_Voyage_32_Guanajuato.jpg"
+        ]
+      },
+      {
+        title: "El sorteo",
+        meta: "1732 · Nueva España",
+        desc: "Al llegar el lienzo a la Nueva España, los jesuitas dejaron en manos de la providencia su destino definitivo echando suertes entre sus distintas casas. El nombre de León salió favorecido tres veces consecutivas.",
+        imgs: ["https://res.cloudinary.com/m2wkzk6f/image/upload/v1797656829/04_h-art_n03_art1.webp"]
+      },
+      {
+        title: "La llegada a León",
+        meta: "1732 · León, Guanajuato",
+        desc: "El 2 de julio de 1732 —entonces fiesta de la Visitación— la imagen fue recibida con profunda devoción en León, Guanajuato, convirtiéndose en el corazón espiritual de la ciudad.",
+        imgs: ["https://res.cloudinary.com/m2wkzk6f/image/upload/v1797656910/01_h-art_n03_art1.webp"]
+      },
+      {
+        title: "La disputa por la imagen",
+        meta: "Siglo XVIII · Palermo, Sicilia",
+        desc: "Palermo también reclamó ser la sede del cuadro original, atribuyéndolo a la iglesia de la Casa Profesa (destruida en 1943). Estudios históricos señalan que se pintaron al menos tres lienzos idénticos en aquella época.",
+        imgs: []
+      },
+      {
+        title: "Quisieron quitar al Leviatán",
+        meta: "1771 · Ciudad de México",
+        desc: "Durante el IV Concilio Provincial Mexicano se debatió retocar la pintura para borrar al monstruo infernal (Leviatán), por temor a que la escena se malinterpretara como si un condenado pudiera salir del infierno.",
+        imgs: ["https://res.cloudinary.com/m2wkzk6f/image/upload/v1797649646/472121730_10163348434161535_3404931389353280054_n.webp"]
+      },
+      {
+        title: "Proclamación como Patrona de León",
+        meta: "1849 · León, Guanajuato",
+        desc: "El 23 de mayo de 1849 fue proclamada patrona de León (confirmada por la Santa Sede en 1851). Hoy la imagen se venera en el altar mayor de la Catedral Basílica de León.",
+        imgs: ["https://res.cloudinary.com/m2wkzk6f/image/upload/v1797657025/703746099_1299751402146198_5349368245101296964_n.webp"]
+      },
+      {
+        title: "Patrona de Ciudad Concordia",
+        meta: "Hoy · Ciudad Concordia, Campeche",
+        desc: "Esa misma devoción de más de tres siglos vive hoy en nuestra comunidad parroquial en Campeche, reuniendo a familias, niños y jóvenes bajo el manto de Nuestra Madre Santísima de La Luz.",
+        imgs: []
+      }
+    ];
+
+    const wrap = document.getElementById('timelineWrap');
+    chapters.forEach((c, i) => {
+      const el = document.createElement('article');
+      el.className = `tl-item ${c.imgs.length === 0 ? 'no-image' : ''} ${i === 0 ? 'is-active' : ''}`;
+      const media = c.imgs.length
+        ? `<div class="tl-media ${c.imgs.length > 1 ? 'is-dual' : ''}">${c.imgs.map(src => `<img src="${src}" alt="${c.title}" data-zoom="true" />`).join('')}</div>`
+        : '';
+      el.innerHTML = `<div class="tl-text"><span class="meta-subtitle">${c.meta}</span><h3 class="tl-title">${c.title}</h3><p class="tl-desc">${c.desc}</p></div>${media}`;
+      wrap.appendChild(el);
+    });
+
+    const tlObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('is-active');
+      });
+    }, { rootMargin: '-20% 0px -20% 0px', threshold: 0 });
+    document.querySelectorAll('.tl-item').forEach(el => tlObs.observe(el));
+
+    /* Lightbox */
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    document.addEventListener('click', (e) => {
+      if (e.target.matches('img[data-zoom]')) {
+        lbImg.src = e.target.src;
+        lightbox.classList.add('is-open');
+      }
+    });
+    document.getElementById('lbClose').addEventListener('click', () => lightbox.classList.remove('is-open'));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.classList.remove('is-open');
+    });
+  </script>
+</body>
+</html>
